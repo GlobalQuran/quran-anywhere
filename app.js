@@ -704,16 +704,17 @@
   }
   /* which file of a reciter to use: its media list says what exists (e.g. en.walk is only mp3 192 kbps) */
   const canOgg = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs="vorbis"'); } catch (e) { return false; } })();
+  const usable = v => !!v && (!v.status || v.status === "active");   // an incomplete, blocked or draft version is never played
   /* every working-looking file of a reciter, best first (some listed files do not exist, e.g. minshawimujawwad mp3; the player moves on to the next on error) */
   function audioVariants(id) {
-    const m = REC_MEDIA[id] || {}, ok = Object.entries(m).filter(([, v]) => v && v.status !== "inactive" && v.status !== "disabled").map(([k, v]) => ({ k, type: v.type || k.split("-")[0], kbs: v.kbs || k.split("-")[1] })).filter(v => v.type !== "ogg" || canOgg);
+    const m = REC_MEDIA[id] || {}, ok = Object.entries(m).filter(([, v]) => usable(v)).map(([k, v]) => ({ k, type: v.type || k.split("-")[0], kbs: v.kbs || k.split("-")[1] })).filter(v => v.type !== "ogg" || canOgg);
     const slow = navigator.connection && navigator.connection.saveData;
     const order = slow ? ["mp3-32", "mp3-40", "mp3-48", "mp3-64", "ogg-32", "ogg-64", "mp3-128"] : ["mp3-128", "mp3-192", "mp3-64", "mp3-48", "mp3-40", "mp3-32", "ogg-128", "ogg-64", "ogg-192", "ogg-32"];
     const rank = v => { const i = order.indexOf(v.k); return i < 0 ? 99 : i; };
     return ok.sort((a, b) => rank(a) - rank(b));
   }
   function audioVariant(id) {
-    const m = REC_MEDIA[id] || {}, ok = Object.entries(m).filter(([, v]) => v && v.status !== "inactive" && v.status !== "disabled").map(([k, v]) => ({ k, type: v.type || k.split("-")[0], kbs: v.kbs || k.split("-")[1] }));
+    const m = REC_MEDIA[id] || {}, ok = Object.entries(m).filter(([, v]) => usable(v)).map(([k, v]) => ({ k, type: v.type || k.split("-")[0], kbs: v.kbs || k.split("-")[1] }));
     const slow = navigator.connection && navigator.connection.saveData;
     const order = slow ? ["mp3-32", "mp3-40", "mp3-48", "mp3-64", "ogg-32", "ogg-64", "mp3-128"] : ["mp3-128", "mp3-192", "mp3-64", "mp3-48", "mp3-40", "mp3-32", "ogg-128", "ogg-64", "ogg-192", "ogg-32"];
     for (const k of order) { const v = ok.find(x => x.k === k); if (v) return v; }
