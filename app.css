@@ -65,9 +65,9 @@ html.night .side { box-shadow: 1px 0 0 var(--sb-line), 2px 0 14px rgba(0,0,0,.35
 .brand-ar { font: 27px/1.5 "AmiriQuran", var(--ar-font); margin: -2px 0 0; background: linear-gradient(180deg, #c9a944, #7d6318); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html.night .brand-ar { background-image: linear-gradient(180deg, #f3de98, #c9a944); }
 .brand-en { font: 700 10.5px/1 var(--brand); letter-spacing: 2.4px; color: var(--sb-gold); }
-.side-tabs { overflow: hidden; display: flex; gap: 2px; margin: 0 12px 10px; padding: 3px; border-radius: 12px; background: var(--sb-field); }
+.side-tabs { flex: none; overflow: hidden; display: flex; gap: 2px;margin: 0 12px 10px; padding: 3px; border-radius: 12px; background: var(--sb-field); }
 .side-tabs button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: auto; text-align: center; padding: 8px 6px; border: 0; border-radius: 9px; background: none; color: var(--sb-mute); font-size: 12.5px; font-weight: 600; transition: background var(--t), color var(--t), box-shadow var(--t); }
-@media (max-width: 359px) { html:not([lang="en"]) .side-tabs button { flex-direction: column; gap: 3px; padding: 6px 3px; font-size: 11.5px; } }   /* long tab names on the smallest phones: icon above the word */
+.side-tabs.tall-tabs button { flex-direction: column; gap: 3px; padding: 6px 3px; font-size: 11.5px; }   /* tab names too long for one row (fitTabs in app.js): icon above the word */
 .side-tabs button svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.9; }
 .side-tabs button:hover { color: var(--sb-ink); }
 .side-tabs button.on { background: var(--sb-ctl); color: var(--sb-gold); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
@@ -849,6 +849,15 @@ html.ls-full .lstage:not(.reveal), html.ls-full .lstage:not(.reveal) * { cursor:
 .ls-bg svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 html.ls-full .ls-ctl .ls-bg { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 html.ls-full .lstage.reveal .ls-ctl .ls-bg { opacity: 1; pointer-events: auto; }
+
+/* the stage's buttons sit in its bottom corner and the voice line ("Quran · reciter") is centred along the bottom: on a narrow stage (phones held upright, small windows) the line goes above the buttons;
+   on a wide one, and on a short screen (a phone on its side) where there is no height to spare, it stays beside them, keeps clear and a long voice name is shortened */
+.lstage { container: lstage / inline-size; }
+.ls-voice { max-width: 100%; }
+.ls-voice > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.8; }
+@media (min-height: 501px) { @container lstage (max-width: 699px) { .ls-in { padding-bottom: 54px; } } }
+@container lstage (min-width: 700px) { .ls-voice { max-width: calc(100% - 336px); } }
+@media (max-height: 500px) { @container lstage (min-width: 480px) { .ls-voice { max-width: calc(100% - 336px); } } }
 
 /* ===== Offline (offline.js; rules/offline.md): the header cloud, the panel under it, the progress card, a status on every surah, the Offline library ===== */
 :root { --off-err: #b3402f; } html.night { --off-err: #ff7a66; }

@@ -466,5 +466,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} súra k uložení", "few": "{n} súry k uložení", "many": "{n} súry k uložení", "other": "{n} súr k uložení"},
 "Save {n} surahs?": {"one": "Uložit {n} súru?", "few": "Uložit {n} súry?", "many": "Uložit {n} súry?", "other": "Uložit {n} súr?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "Recitace se odebere z {n} súry ({size}). Offline ji dál můžete číst a recitaci kdykoli přidat.", "few": "Recitace se odebere z {n} súr ({size}). Offline je dál můžete číst a recitaci kdykoli přidat.", "many": "Recitace se odebere z {n} súry ({size}). Offline je dál můžete číst a recitaci kdykoli přidat.", "other": "Recitace se odebere z {n} súr ({size}). Offline je dál můžete číst a recitaci kdykoli přidat."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} uložená súra ({size}) se odebere ze zařízení. Můžete ji kdykoli uložit znovu.", "few": "Všechny {n} uložené súry ({size}) se odeberou ze zařízení. Můžete je kdykoli uložit znovu.", "many": "Všechny {n} uložené súry ({size}) se odeberou ze zařízení. Můžete je kdykoli uložit znovu.", "other": "Všech {n} uložených súr ({size}) se odebere ze zařízení. Můžete je kdykoli uložit znovu."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} uložená súra ({size}) se odebere ze zařízení. Můžete ji kdykoli uložit znovu.", "few": "Všechny {n} uložené súry ({size}) se odeberou ze zařízení. Můžete je kdykoli uložit znovu.", "many": "Všechny {n} uložené súry ({size}) se odeberou ze zařízení. Můžete je kdykoli uložit znovu.", "other": "Všech {n} uložených súr ({size}) se odebere ze zařízení. Můžete je kdykoli uložit znovu."},
+"Start reading": "Začít číst",
+"Open the app": "Otevřít aplikaci",
+"Saved surahs play in the app": "Uložené súry se přehrají v aplikaci",
+"Continues in the app": "Pokračuje v aplikaci"
 };

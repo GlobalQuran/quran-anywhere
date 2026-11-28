@@ -52,7 +52,8 @@
     const h = { Accept: "application/json" };
     if (opt.body) h["Content-Type"] = "application/json";
     if (EMBED) { if (!token || token.exp < Date.now()) { const e = new Error("signed out"); e.status = 401; throw e; } h.Authorization = "Bearer " + token.t; }
-    const r = await fetch(AUTH + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, credentials: EMBED ? "omit" : "include" });
+    const go = keepalive => fetch(AUTH + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, credentials: EMBED ? "omit" : "include", cache: "no-store", keepalive });
+    const r = await (opt.keepalive ? go(true).catch(() => go(false)) : go(false));   // keepalive lets a request outlive a closing page; a browser that refuses it gets a plain one
     if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
     return r.json();
   }
@@ -64,40 +65,112 @@
     const d = { bm: App.getBms() };
     if (!EMBED) {   // an embed only keeps saved verses: the host page decides the look and where it opens
       const pos = App.store.get("pos"); if (pos) d.pos = pos;
-      const set = {}; SET_KEYS.forEach(k => { const v = App.store.get(k); if (v != null && v !== "") set[k] = String(v); }); d.set = set;
+      const set = {}; SET_KEYS.forEach(k => { const v = App.store.get(k); if (v != null) set[k] = String(v); }); d.set = set;
     }
     return d;
   }
-  function apply(data, allowSettings) {
+  /* Keeping devices in step. "base" is what this device and the account last agreed on, so each side's own changes can be told apart:
+     what only one side changed wins; saved verses keep both sides' additions and removals; when both moved the place, the later one wins. */
+  const baseGet = () => { try { return JSON.parse(kv.get("syncBase") || "null"); } catch (e) { return null; } };
+  const baseSet = b => kv.set("syncBase", JSON.stringify(b));
+  const posAt = () => +App.store.get("posAt") || 0;
+  const sameList = (a, b) => (a || []).slice().sort().join() === (b || []).slice().sort().join();
+  const LOADED = Date.now();
+  function merge(mine, theirs, base, theirsAt) {
+    const out = {};
+    const L = new Set(mine.bm), R = new Set(theirs.bm || mine.bm), B = new Set(base.bm || []);
+    out.bm = [...new Set([...L, ...R])].filter(k => (L.has(k) && R.has(k)) || !B.has(k));
+    if (EMBED) return out;
+    const iMoved = !!mine.pos && mine.pos !== base.pos && posAt() > (base.t || 0);
+    const theyMoved = !!theirs.pos && theirs.pos !== base.pos;
+    if (iMoved && theyMoved) out.pos = App.playing() || posAt() >= theirsAt ? mine.pos : theirs.pos;
+    else out.pos = iMoved ? mine.pos : theirs.pos || mine.pos;
+    out.set = {};
+    SET_KEYS.forEach(k => {
+      const m = mine.set[k], t = (theirs.set || {})[k], changedHere = m !== undefined && m !== (base.set || {})[k];
+      const v = changedHere || t === undefined ? m : t;
+      if (v !== undefined) out.set[k] = v;
+    });
+    return out;
+  }
+  /* puts onto this device what changed elsewhere ("data" compared with "mine", what was here when the request left); anything the person
+     changed while the request was under way is kept. Returns the settings now in use here (those not taken yet stay "theirs" until the next load) */
+  function apply(data, mine, allowSettings, at) {
     applying = true;
     try {
-      if (Array.isArray(data.bm)) { const a = App.getBms().slice().sort().join(","), b = data.bm.slice().sort().join(","); if (a !== b) App.setBms(data.bm); }
-      if (!EMBED && data.pos) App.store.set("pos", data.pos);
-      if (!EMBED && allowSettings && data.set) {
-        let changed = false;
-        Object.entries(data.set).forEach(([k, v]) => { if (String(App.store.get(k) ?? "") !== v) { App.store.set(k, v); changed = true; } });
-        if (changed && !ss.get("gq.reloaded")) { ss.set("gq.reloaded", "1"); applying = false; location.reload(); }
+      const now = App.getBms();
+      if (data.bm) {
+        const bm = [...new Set([...data.bm, ...now.filter(k => !mine.bm.includes(k))])].filter(k => now.includes(k) || !mine.bm.includes(k));
+        if (!sameList(bm, now)) App.setBms(bm);
       }
+      if (EMBED) return {};
+      const moving = data.pos && data.pos !== mine.pos && (App.store.get("pos") || undefined) === mine.pos ? App.goTo(data.pos, { at }) : null;   // "at": when the account got it, so the apps' widgets take it too
+      const here = collect().set;
+      if (allowSettings && data.set) {
+        let changed = false;
+        Object.entries(data.set).forEach(([k, v]) => { if (SET_KEYS.includes(k) && v !== mine.set[k] && here[k] === mine.set[k]) { App.store.set(k, v); here[k] = v; changed = true; } });
+        if (changed && !ss.get("gq.reloaded")) { ss.set("gq.reloaded", "1"); Promise.race([moving, new Promise(r => setTimeout(r, 5000))]).then(App.reload, App.reload); }   // after the place is kept
+      }
+      return here;
     } finally { applying = false; }
   }
-  async function pull(fresh) {
+  const put = body => api("/api/gq/sync", { method: "PUT", body, keepalive: document.hidden });
+  async function sync(allowSettings) {
+    if (!user) return;
     const id = String(user.user_id);
     if (kv.get("syncUser") !== id) {   // first time on this device: put what is saved here together with the account's
-      const r = await api("/api/gq/sync", { method: "PUT", body: { merge: true, data: collect() } });
-      apply(r.data, true); kv.set("syncUser", id); kv.set("dirty", "0");
-    } else if (kv.get("dirty") === "1") { await push();
-    } else { const r = await api("/api/gq/sync"); apply(r.data, !fresh); }
+      const t = Date.now(), mine = collect(), r = await put({ merge: true, data: mine });
+      kv.set("syncUser", id); kv.del("dirty");
+      baseSet({ bm: r.data.bm || [], pos: r.data.pos, set: r.data.set || {}, t });
+      apply(r.data, mine, true, Date.parse(r.updated_at) || 0);
+      return;
+    }
+    const r = await api("/api/gq/sync");
+    const t = Date.now(), mine = collect(), theirs = r.data || {};
+    let base = baseGet();
+    if (!base) {   // a device that synced before "base" was kept: changes it had not sent yet are its own, everything else comes from the account
+      base = kv.get("dirty") === "1" ? { bm: theirs.bm || [], set: theirs.set || {}, t: LOADED } : { bm: mine.bm, set: mine.set, t: LOADED };
+    }
+    const theirsAt = Date.parse(r.updated_at) || 0, out = merge(mine, theirs, base, theirsAt);
+    const send = {};
+    if (out.bm && !sameList(out.bm, theirs.bm)) send.bm = out.bm;
+    if (out.pos && out.pos !== theirs.pos) send.pos = out.pos;
+    if (out.set && Object.entries(out.set).some(([k, v]) => (theirs.set || {})[k] !== v)) send.set = Object.assign({}, theirs.set, out.set);
+    if (Object.keys(send).length) await put({ data: send });
+    const here = apply(out, mine, allowSettings, theirsAt);
+    const agreed = {};   // a setting changed elsewhere but not taken here yet stays unagreed, so the next load takes it
+    Object.entries(out.set || {}).forEach(([k, v]) => { agreed[k] = here[k] === v || mine.set[k] !== (base.set || {})[k] ? v : mine.set[k]; });
+    baseSet({ bm: out.bm, pos: out.pos, set: agreed, t });
+    kv.del("dirty");
   }
-  let pushT = 0;
-  async function push() {
+  /* the quick way for the usual case, only the place moved (every verse while listening): send just that */
+  async function pushNow() {
     if (!user) return;
-    try { await api("/api/gq/sync", { method: "PUT", body: { data: collect() } }); kv.set("dirty", "0"); }
-    catch (e) { if (e.status === 401) { user = null; token = null; ss.set("gq.tok", ""); renderSide(); } }
+    const base = baseGet(), mine = collect();
+    const onlyPlace = !EMBED && base && sameList(mine.bm, base.bm) && !Object.entries(mine.set).some(([k, v]) => (base.set || {})[k] !== v);
+    if (!onlyPlace) return sync(false);
+    if (!mine.pos || mine.pos === base.pos || posAt() <= (base.t || 0)) return;
+    const t = Date.now();
+    await put({ data: { pos: mine.pos } });
+    baseSet(Object.assign({}, baseGet() || base, { pos: mine.pos, t }));
   }
+  let queue = Promise.resolve(), pushT = 0, syncedAt = 0, live = false;   // live: the first sync after signing in has been asked for
+  const inTurn = fn => (queue = queue.then(fn).catch(e => {   // one request at a time; offline or server down: everything stays on the device and is sent next time
+    if (e && e.status === 401) { user = null; token = null; ss.set("gq.tok", ""); renderSide(); }
+  }));
+  const push = () => { clearTimeout(pushT); pushT = 0; return live ? inTurn(pushNow) : null; };
   addEventListener("gq:store", e => {
-    const k = e.detail && e.detail.k; if (applying) return;
-    if (k === "bm" || (!EMBED && (k === "pos" || SET_KEYS.includes(k)))) { kv.set("dirty", "1"); if (user) { clearTimeout(pushT); pushT = setTimeout(push, 1500); } }
+    const k = e.detail && e.detail.k; if (applying || !user || !live) return;
+    if (k === "bm" || (!EMBED && (k === "pos" || SET_KEYS.includes(k)))) { clearTimeout(pushT); pushT = setTimeout(push, 1500); }
   });
+  /* coming back to the reader (another tab, the app brought forward, the network back): fetch what changed on other devices. Leaving it: send at once. */
+  function refresh() {
+    if (!user || !live || document.hidden || Date.now() - syncedAt < 5000) return;
+    syncedAt = Date.now(); inTurn(() => sync(false));
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); else if (pushT) push(); });
+  addEventListener("pagehide", () => { if (pushT) push(); });
+  addEventListener("focus", refresh); addEventListener("online", refresh);
 
   /* ---------- signing in ---------- */
   function startSignIn(method) {
@@ -128,12 +201,13 @@
   }
   async function signedIn(fresh) {
     closeCard(); closePill(); renderSide();
-    try { await pull(fresh); } catch (e) { /* offline or server down: everything stays on the device and is sent next time */ }
+    if (App.ready) await Promise.race([App.ready, new Promise(r => setTimeout(r, 60000))]);   // the page must be up (its place known) before it is compared with the account's
+    syncedAt = Date.now(); live = true; await inTurn(() => sync(!fresh));
     if (fresh) App.toast(user.name ? T("Signed in as {name}. Saved verses are kept on every device.", { name: user.name }) : T("Signed in. Saved verses are kept on every device."));
   }
   async function signOut() {
     try { if (!EMBED) await fetch(AUTH + "/api/v1/auth/logout", { method: "POST", credentials: "include" }); } catch (e) {}
-    user = null; token = null; ss.set("gq.tok", ""); kv.del("syncUser"); kv.set("dirty", "0");
+    user = null; token = null; live = false; clearTimeout(pushT); pushT = 0; ss.set("gq.tok", ""); kv.del("syncUser"); kv.del("syncBase"); kv.del("dirty");
     renderSide(); App.toast(T("Signed out. Your saved verses stay on this device."));
   }
 

@@ -484,5 +484,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} सूरह सहेजनी है", "other": "{n} सूरहें सहेजनी हैं"},
 "Save {n} surahs?": {"one": "{n} सूरह सहेजें?", "other": "{n} सूरहें सहेजें?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "{n} सूरह से तिलावत हटेगी ({size})। ऑफ़लाइन पढ़ना जारी रहेगा, और कभी भी दोबारा जोड़ सकते हैं।", "other": "{n} सूरहों से तिलावत हटेगी ({size})। ऑफ़लाइन पढ़ना जारी रहेगा, और कभी भी दोबारा जोड़ सकते हैं।"},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} सहेजी सूरह ({size}) इस डिवाइस से हटेगी। कभी भी दोबारा सहेज सकते हैं।", "other": "सभी {n} सहेजी सूरहें ({size}) इस डिवाइस से हटेंगी। कभी भी दोबारा सहेज सकते हैं।"}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} सहेजी सूरह ({size}) इस डिवाइस से हटेगी। कभी भी दोबारा सहेज सकते हैं।", "other": "सभी {n} सहेजी सूरहें ({size}) इस डिवाइस से हटेंगी। कभी भी दोबारा सहेज सकते हैं।"},
+"Start reading": "पढ़ना शुरू करें",
+"Open the app": "ऐप खोलें",
+"Saved surahs play in the app": "सहेजी हुई सूरह ऐप में चलती हैं",
+"Continues in the app": "आगे ऐप में"
 };

@@ -462,5 +462,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} soera te bewaren", "other": "{n} soera’s te bewaren"},
 "Save {n} surahs?": {"one": "{n} soera bewaren?", "other": "{n} soera’s bewaren?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "De recitatie wordt uit {n} soera verwijderd ({size}). Hij blijft offline leesbaar en je kunt haar altijd weer toevoegen.", "other": "De recitatie wordt uit {n} soera’s verwijderd ({size}). Ze blijven offline leesbaar en je kunt haar altijd weer toevoegen."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} bewaarde soera ({size}) wordt van dit apparaat verwijderd. Je kunt hem altijd opnieuw bewaren.", "other": "Alle {n} bewaarde soera’s ({size}) worden van dit apparaat verwijderd. Je kunt ze altijd opnieuw bewaren."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} bewaarde soera ({size}) wordt van dit apparaat verwijderd. Je kunt hem altijd opnieuw bewaren.", "other": "Alle {n} bewaarde soera’s ({size}) worden van dit apparaat verwijderd. Je kunt ze altijd opnieuw bewaren."},
+"Start reading": "Begin met lezen",
+"Open the app": "App openen",
+"Saved surahs play in the app": "Bewaarde soera’s spelen af in de app",
+"Continues in the app": "Gaat verder in de app"
 };

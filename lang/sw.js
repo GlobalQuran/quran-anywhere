@@ -470,5 +470,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "sura {n} ya kuhifadhi", "other": "sura {n} za kuhifadhi"},
 "Save {n} surahs?": {"one": "Hifadhi sura {n}?", "other": "Hifadhi sura {n}?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "Kisomo chake kitaondolewa kwenye sura {n} ({size}). Bado inasomeka nje ya mtandao, na unaweza kukiongeza tena.", "other": "Kisomo kitaondolewa kwenye sura {n} ({size}). Bado zinasomeka nje ya mtandao, na unaweza kukiongeza tena."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "sura {n} iliyohifadhiwa ({size}) itaondolewa kwenye kifaa. Unaweza kuihifadhi tena.", "other": "Sura zote {n} zilizohifadhiwa ({size}) zitaondolewa kwenye kifaa. Unaweza kuzihifadhi tena."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "sura {n} iliyohifadhiwa ({size}) itaondolewa kwenye kifaa. Unaweza kuihifadhi tena.", "other": "Sura zote {n} zilizohifadhiwa ({size}) zitaondolewa kwenye kifaa. Unaweza kuzihifadhi tena."},
+"Start reading": "Anza kusoma",
+"Open the app": "Fungua programu",
+"Saved surahs play in the app": "Sura zilizohifadhiwa huchezwa kwenye programu",
+"Continues in the app": "Inaendelea kwenye programu"
 };

@@ -484,5 +484,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n}টি সূরা সংরক্ষণ করতে হবে", "other": "{n}টি সূরা সংরক্ষণ করতে হবে"},
 "Save {n} surahs?": {"one": "{n}টি সূরা সংরক্ষণ করবেন?", "other": "{n}টি সূরা সংরক্ষণ করবেন?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "{n}টি সূরা থেকে তিলাওয়াত সরবে ({size})। অফলাইনে পড়া যাবে, যেকোনো সময় আবার যোগ করতে পারবেন।", "other": "{n}টি সূরা থেকে তিলাওয়াত সরবে ({size})। অফলাইনে পড়া যাবে, যেকোনো সময় আবার যোগ করতে পারবেন।"},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n}টি সংরক্ষিত সূরা ({size}) ডিভাইস থেকে সরবে। যেকোনো সময় আবার সংরক্ষণ করতে পারবেন।", "other": "সব {n}টি সংরক্ষিত সূরা ({size}) ডিভাইস থেকে সরবে। যেকোনো সময় আবার সংরক্ষণ করতে পারবেন।"}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n}টি সংরক্ষিত সূরা ({size}) ডিভাইস থেকে সরবে। যেকোনো সময় আবার সংরক্ষণ করতে পারবেন।", "other": "সব {n}টি সংরক্ষিত সূরা ({size}) ডিভাইস থেকে সরবে। যেকোনো সময় আবার সংরক্ষণ করতে পারবেন।"},
+"Start reading": "পড়া শুরু করুন",
+"Open the app": "অ্যাপ খুলুন",
+"Saved surahs play in the app": "সংরক্ষিত সূরা অ্যাপে চলে",
+"Continues in the app": "বাকি অংশ অ্যাপে"
 };

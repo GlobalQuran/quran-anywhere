@@ -484,5 +484,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} сура за запазване", "other": "{n} сури за запазване"},
 "Save {n} surahs?": {"one": "Да се запази ли {n} сура?", "other": "Да се запазят ли {n} сури?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "Рецитацията се премахва от {n} сура ({size}). Все още се чете офлайн и можете да я добавите пак.", "other": "Рецитацията се премахва от {n} сури ({size}). Все още се четат офлайн и можете да я добавите пак."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} запазена сура ({size}) се премахва от устройството. Можете да я запазите пак.", "other": "Всички {n} запазени сури ({size}) се премахват от устройството. Можете да ги запазите пак."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} запазена сура ({size}) се премахва от устройството. Можете да я запазите пак.", "other": "Всички {n} запазени сури ({size}) се премахват от устройството. Можете да ги запазите пак."},
+"Start reading": "Започнете да четете",
+"Open the app": "Отворете приложението",
+"Saved surahs play in the app": "Запазените сури се пускат в приложението",
+"Continues in the app": "Продължава в приложението"
 };

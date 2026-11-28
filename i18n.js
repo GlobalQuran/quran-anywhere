@@ -14,7 +14,7 @@
    (the categories of Intl.PluralRules). {name} places a value; numbers are written in the reader's digits. A missing string shows in English. */
 window.GQL = (() => {
   "use strict";
-  const VER = "2";   // bump when any lang/*.js changes
+  const VER = "4";   // bump when any lang/*.js changes
   const L = window.GQ_LANGS || { en: { n: "English", e: "English", menus: 1, tr: "en.sahih", pick: 1 } };
   const qs = new URLSearchParams(location.search);
   if (window.GQ_QS) new URLSearchParams(window.GQ_QS).forEach((v, k) => { if (!qs.has(k)) qs.append(k, v); });

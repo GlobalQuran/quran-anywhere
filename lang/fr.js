@@ -367,7 +367,7 @@ window.GQ_STRINGS = {
 "Global Quran home": "Accueil Global Quran",
 "Surahs": "Sourates",
 "Settings": "Réglages",
-"Search surah or number": "Chercher une sourate ou un numéro",
+"Search surah or number": "Sourate ou numéro",
 "Translations": "Traductions",
 "Arabic size": "Taille de l’arabe",
 "Translation size": "Taille de la traduction",
@@ -465,5 +465,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} sourate à enregistrer", "other": "{n} sourates à enregistrer"},
 "Save {n} surahs?": {"one": "Enregistrer {n} sourate ?", "other": "Enregistrer {n} sourates ?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "La récitation sera retirée de {n} sourate ({size}). Elle reste lisible hors ligne et vous pourrez l’ajouter à nouveau.", "other": "La récitation sera retirée de {n} sourates ({size}). Elles restent lisibles hors ligne et vous pourrez l’ajouter à nouveau."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} sourate enregistrée ({size}) sera retirée de cet appareil. Vous pourrez l’enregistrer à nouveau.", "other": "Les {n} sourates enregistrées ({size}) seront retirées de cet appareil. Vous pourrez les enregistrer à nouveau."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} sourate enregistrée ({size}) sera retirée de cet appareil. Vous pourrez l’enregistrer à nouveau.", "other": "Les {n} sourates enregistrées ({size}) seront retirées de cet appareil. Vous pourrez les enregistrer à nouveau."},
+"Start reading": "Commencer à lire",
+"Open the app": "Ouvrir l’application",
+"Saved surahs play in the app": "Les sourates enregistrées se lisent dans l’application",
+"Continues in the app": "La suite dans l’application"
 };

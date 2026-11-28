@@ -390,6 +390,16 @@
     const s = A.on ? A.s : S.s, n = A.on ? (A.n || 1) : (S.cur || 1), m = meta(s); if (!m) return;
     document.title = `${ref(s, n)} ${sName(m)} · Global Quran`;
   }
+  /* "pos" is where the person left off; "posAt" is when they last changed it (reading, or listening). Sign-in and the apps use the time to tell
+     which device was used last, so the page restoring its own place never counts: only a change after a touch or a key, or by a recitation. */
+  let touched = false, placeHeld = 0, placeBusy = true;   // busy: a surah is being put on the page and has not reached its verse yet
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, () => { touched = true; }, { capture: true, passive: true }));
+  const reciting = () => A.on && !A.paused && !A.q;
+  function keepPlace(p, byPerson = touched) {
+    if (Date.now() < placeHeld) return;   // a place from elsewhere is being opened (goTo): the scrolling it causes is not the person's
+    if (byPerson && p !== store.get("pos")) store.set("posAt", String(Date.now()));
+    store.set("pos", p);
+  }
   function setCur(n) {
     if (n === S.cur && S.curS === S.s) { moveHandle(); return; }
     S.cur = n; S.curS = S.s; progress(S.s, n); setTitle();
@@ -397,7 +407,7 @@
     const m = meta(S.s);
     moveHandle(); if (typeof idleLabel === "function") idleLabel(); if (lsVis() && !A.on && Date.now() - LS.openAt > 1500) lsIdle(n);
     writeAddress(S.s, n);
-    store.set("pos", S.s + ":" + n);
+    if (!placeBusy && !reciting()) keepPlace(S.s + ":" + n);   // while a recitation runs, the place is the verse being recited (playAyah), not where the page happens to be scrolled
     if (EMBED) parent.postMessage({ source: "globalquran", type: "ayah", surah: S.s, ayah: n }, "*");
   }
   scroller.addEventListener("scroll", () => { if (!vpop.hidden) closeVpop(); onScroll(); const t = scroller.scrollTop; if (Math.abs(t - LZ.last) > 2) { LZ.dir = t > LZ.last ? 1 : -1; LZ.last = t; } scheduleRealize(); }, { passive: true });
@@ -481,12 +491,13 @@
     const was = downN; await prepare(n); if (tok !== openTok) return;
     if (downKind && downN === was && !listsDown) upAgain();   // the error screen was for an earlier surah that could not load; this one did (saved or the connection is back), so the screen must go, not stay over a working reader
     if (!downKind) S.retry = S.undo = null;
-    renderSurah(n); closeMenu(); lsAfterOpen(ayah); PROG.s = n; PROG.got = 0; PROG.at = Date.now(); if (["sidebar", "picker", "arrows", "end_button", "keyboard"].includes(opts.via) && modesOn()) putAwayModes(); stat("surah_open", { surah: n, via: opts.via || "load", view: S.view });
+    placeBusy = true; renderSurah(n); closeMenu(); lsAfterOpen(ayah); PROG.s = n; PROG.got = 0; PROG.at = Date.now(); if (["sidebar", "picker", "arrows", "end_button", "keyboard"].includes(opts.via) && modesOn()) putAwayModes(); stat("surah_open", { surah: n, via: opts.via || "load", view: S.view });
     S.cur = 0; S.curS = 0;
     requestAnimationFrame(() => { recalc();
       ayah > 1 ? jumpAyah(ayah, { smooth: false, flash: opts.flash !== false }) : (scroller.scrollTop = 0);
       if (ayah > 1 && S.view === "verse" && ["start", "link"].includes(opts.via) && $("#a" + ayah, inner)) selectAyah(ayah, true);   // arriving by a link: the verse is chosen and its buttons are showing
-      LZ.last = scroller.scrollTop; LZ.dir = 1; updateCurrent(); realizeWindow(); });
+      LZ.last = scroller.scrollTop; LZ.dir = 1; updateCurrent(); realizeWindow();
+      placeBusy = false; if (!reciting()) keepPlace(S.s + ":" + (S.cur || ayah)); });
     const cur = $("#surahList button.cur"); if (cur && !opts.noList) cur.scrollIntoView({ block: "nearest" });
     window.GQOff && GQOff.onSurah(n);
   }
@@ -747,7 +758,7 @@
   let plHide = false;   // Listen view: the bottom player is tucked away (audio keeps playing); tap the voice label on the stage to bring it back
   function showPlayer(v) { plBox.hidden = !v || (plHide && S.view === "listen"); if (!v) closePops(); syncFoot(); idleLabel(); }
   new ResizeObserver(() => root.style.setProperty("--foot", ($("#foot").offsetHeight + 10) + "px")).observe($("#foot"));
-  function setPlayIcon() { lsState(); $("#plPlay use").setAttribute("href", "img/sprite.svg#" + (A.on && !A.paused ? "i-pause" : "i-play")); $("#plPlay").setAttribute("aria-label", A.on && !A.paused ? T("Pause") : T("Play")); }
+  function setPlayIcon() { dispatchEvent(new CustomEvent("gq:audio")); lsState(); $("#plPlay use").setAttribute("href", "img/sprite.svg#" + (A.on && !A.paused ? "i-pause" : "i-play")); $("#plPlay").setAttribute("aria-label", A.on && !A.paused ? T("Pause") : T("Play")); }
   function playingEl() { if (!A.on || A.n == null) return null; if (A.n === 0) return (!A.q && A.s === S.s) ? $(".bism", inner) : null; return A.q ? $(`#svinner .ayah[data-s="${A.s}"][data-n="${A.n}"]`) : (A.s === S.s ? $("#a" + A.n, inner) : null); }
   function markPlaying() { setTitle(); $$(".ayah.playing, .bism.playing").forEach(e => e.classList.remove("playing")); const el = playingEl(); if (el) el.classList.add("playing"); root.classList.toggle("playing-on", !!el); paintReading(); }
   function nowLabel(extra = "") {
@@ -758,6 +769,7 @@
   }
   function playAyah(n, s = S.s, queue = null, qi = 0) {
     clearTimeout(A.simT); n = n === 0 ? 0 : clamp(n, 1, meta(s).c); if (!queue && n <= 1) markBism(s); const wasOff = !A.on; A.on = true; A.paused = false; A.s = s; A.n = n; A.q = queue; A.qi = qi; A.sim = 0; A.st = stagesNow(); A.stage = 0;
+    if (!queue) { placeHeld = 0; keepPlace(s + ":" + Math.max(1, n), true); }   // also with the screen off, when nothing scrolls
     if (wasOff && modesOn()) putAwayModes();   // the note must not sit over the verse being recited
     if (wasOff) { A.played = 0; A.t0 = Date.now(); stat("play_start", { surah: s, ref: n > 0 ? s + ":" + n : "", from: queue ? "saved" : n === 0 ? "bismillah" : n === 1 ? "start" : "ayah", voices: A.st.join("+"), reciter: A.reciter, view: S.view, show: S.view === "read" ? S.rd : "both" }); }
     if (S.view === "read" && !queue) { $$(".ayah.sel").forEach(e => e.classList.remove("sel")); S.sel = 0; }
@@ -929,6 +941,15 @@
   function closeMenu() { app.classList.remove("menu-open"); syncMenuBtn(); }
   $("#btnMenu").onclick = toggleMenu; $("#scrim").onclick = closeMenu;
   $$(".side-tabs button").forEach(b => b.onclick = () => { $$(".side-tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + b.dataset.tab)); if (b.dataset.tab === "marks") drawMarks(); });
+  /* the tab names sit beside their icons while all of them fit on one row; long ones (German, Tamil, Malayalam…, at any screen size) put the icon above the word instead of being cut off */
+  const sideTabs = $(".side-tabs"); let sideTabsW = 0;
+  function fitTabs() {
+    sideTabs.classList.remove("tall-tabs");
+    const wraps = b => { const r = document.createRange(); r.selectNodeContents(b.lastChild); return r.getClientRects().length > 1; };
+    if (sideTabs.scrollWidth > sideTabs.clientWidth + 1 || [...sideTabs.children].some(wraps)) sideTabs.classList.add("tall-tabs");
+  }
+  new ResizeObserver(() => { if (sideTabs.clientWidth !== sideTabsW) { sideTabsW = sideTabs.clientWidth; fitTabs(); } }).observe(sideTabs);
+  if (document.fonts) { document.fonts.ready.then(fitTabs); document.fonts.addEventListener("loadingdone", fitTabs); }
   function buildSurahList() {
     $("#pickList").innerHTML = $("#surahList").innerHTML = S.data.surahs.map(m => `<li><button data-s="${m.n}" data-q="${esc(fold([m.n, m.en, m.me, m.ar, arName(m)].join(" ")))}"><span class="s-no">${N(m.n)}</span><span class="s-nm">${esc(sName(m))}<small>${esc([sMean(m), TN(m.c, "{n} verse", "{n} verses")].filter(Boolean).join(" · "))}</small></span><span class="s-ar sn" aria-hidden="true">${pad3(m.n)}</span></button>${window.GQOff ? GQOff.rowHtml(m.n) : ""}</li>`).join("");   // the offline status sits beside each surah (offline.js)
     window.GQOff && GQOff.rows();
@@ -1696,6 +1717,7 @@
   $$("#optSpeed option, #plSpeedSeg button").forEach(o => { o.textContent = N(o.dataset.v || o.value) + "×"; });
 
   /* ---------- go ---------- */
+  let started; const ready = new Promise(r => { started = r; });   // settles once the first surah is on the page and scrolled to its verse (GQApp.ready)
   async function init() {
     const route = readAddress();
     const [data, lists] = await Promise.all([fetch("data/surahs.json").then(r => r.json()), loadLists()]);
@@ -1732,6 +1754,7 @@
     if (route.page) { try { [s, a] = await pageStart(route.page); } catch (e) {} }
     if (!s && store.get("pos")) { const p = store.get("pos").split(":"); s = +p[0]; a = +p[1] || 1; }
     s = clamp(s || 1, 1, 114); a = clamp(a, 1, meta(s).c);
+    if (!EMBED && (route.s || route.page) && store.get("pos") !== s + ":" + a) store.set("posAt", String(Date.now()));   // opened at a verse by its link: that is now the newest place
     /* started with no connection: a surah that is not saved cannot open, and the offline screen would cover everything (and come back on every start, since it is the remembered place).
        Open a saved one instead: the remembered place if it is saved, else the last saved surah the person read, else the first. */
     if (navigator.onLine === false && window.GQOff && !EMBED) {   // also when the address names the surah: a reload keeps the address of the one that failed
@@ -1757,7 +1780,9 @@
       audioUrl: (id, g) => audioFile(id, g, 0), marks: () => bms.map(k => +String(k).split(":")[0])
     });
     const opening = openSurah(s, a, { flash: false, via: "start" });
+    opening.then(() => requestAnimationFrame(started), started);   // a frame after openSurah's own, which scrolls to the verse: asked for any earlier, another verse would be scrolled over
     if (!EMBED && !route.s && !route.page && !route.eds.length && route.search == null && !store.get("pos") && !store.get("modes")) showModes(true);   // very first visit, landing page
+    keepPlace(s + ":" + a);   // known at once: sign-in must not run before the page has drawn and think there is no place here
     if (window.GQA) GQA.start({ lang: GQL.lang, ui: GQL.ui, mode: store.get("mode") || "default", entry: route.search != null ? "search_link" : route.page ? "page_link" : route.eds.length ? "edition_link" : route.s ? "link" : store.get("pos") ? "resume" : "new", view: S.view, show: S.view === "read" ? S.rd : "both", font: FONT, theme: S.theme, tajweed: TJ.on ? "on" : "off", translit: TL.on ? TL.id : "off", translations: S.trs.length, tr_lang: (S.trs[0] || "none").split(".")[0], device: innerWidth < 720 ? "phone" : innerWidth < 1100 ? "tablet" : "desktop" });
     countMissingLanguage();
     if (EMBED) parent.postMessage({ source: "globalquran", type: "ready" }, "*");
@@ -1773,11 +1798,52 @@
     if (s !== S.s || S.mode === "saved") openSurah(s, a, { via: "link" }); else if (a !== (S.cur || 1)) jumpAyah(a, { smooth: true });
   }
   addEventListener("hashchange", onAddress); addEventListener("popstate", onAddress);
-  /* the small surface login.js needs (sign-in is optional and lives in its own file) */
+  /* A place that comes from somewhere else (the account after another device was used; in the apps also a car screen or a home screen widget):
+     open it without any sound. Nothing moves while a recitation runs here, and the Saved list stays up. `at` is when that place was set. */
+  async function goTo(pos, { at = 0, quiet = false } = {}) {
+    await ready;
+    const [s, a] = String(pos || "").split(":").map(Number);
+    if (EMBED || !S.data || !meta(s) || !(a >= 1 && a <= meta(s).c) || (A.on && !A.paused)) return false;
+    const moved = s !== S.s || a !== (S.cur || 1);
+    if (at) store.set("posAt", String(at));
+    store.set("pos", s + ":" + a);
+    if (S.mode === "saved") writeAddress(s, a);   // not shown now, but a reload must not bring the older place back
+    if (!moved || S.mode === "saved") return true;
+    if (A.on) stopAudio();
+    placeHeld = Date.now() + 1500;
+    if (s !== S.s) await openSurah(s, a, { flash: false, via: "sync" });
+    else { jumpAyah(a, { smooth: false, flash: S.view !== "listen" }); setCur(a); if (S.view === "listen") lsIdle(a); }
+    if (!quiet) toast(`${ref(s, a)} · ${sName(meta(s))}`);
+    return true;
+  }
+  /* open a verse the way something outside the page asks (the apps' home screen widgets): in the reading view, reciting from it, or with the voices list */
+  async function openAt(pos, { read = false, play = false, voices = false } = {}) {
+    await ready;
+    const [s, a] = String(pos || "").split(":").map(Number); if (EMBED || !S.data || !meta(s) || !(a >= 1 && a <= meta(s).c)) return false;
+    const playingIt = A.on && !A.q && A.s === s && Math.max(1, A.n) === a;
+    if (S.mode === "saved") exitSaved();
+    if (read && S.view !== "read") { if (A.on && !playingIt) stopAudio(); await setView("read"); }
+    if (s !== S.s) await openSurah(s, a, { flash: false, keepAudio: playingIt, via: "widget" }); else if (a !== (S.cur || 1)) { jumpAyah(a, { smooth: false }); setCur(a); if (S.view === "listen" && !A.on) lsIdle(a); }
+    keepPlace(s + ":" + a, true);
+    placeHeld = Date.now() + 1500;   // the page settling around that verse must not move the place to a neighbour
+    if (play) { if (!playingIt) playAyah(a === 1 && hasBism(s) ? 0 : a, s); else if (A.paused) togglePlay(); }
+    if (voices) { if (!A.on) showPlayer(true); if (POPS.voices[0].hidden) togglePop("voices"); }
+    return true;
+  }
+  /* the small surface other files need: login.js (sign-in is optional and lives in its own file) and the apps' own layer */
   window.GQApp = {
-    EMBED, store, toast, chooseLanguage,
+    EMBED, store, toast, chooseLanguage, ready, goTo, open: openAt,
+    /* reload for settings from the account: the address must name the place kept here, else it counts as a link to the older one and is sent back */
+    reload() { const [s, a] = String(store.get("pos") || "").split(":").map(Number); if (s) writeAddress(s, a || 1); location.reload(); },
     getBms: () => bms.slice(),
     setBms(list) { bms = list.slice(); store.set("bm", JSON.stringify(bms)); drawMarks(); markBookmarks(); syncSavedUi(); if (S.mode === "saved") renderSaved(); },
+    playing: () => reciting(),
+    state: () => ({ surah: S.s, ayah: S.cur || 1, on: A.on, paused: !A.on || A.paused, saved: !!A.q, playingSurah: A.s, playingAyah: A.n, repeat: A.repeat, speed: A.speed, reciter: A.reciter, translation: readTr() ? S.rdTr : S.trs[0] || "", translationRtl: (S.trList.find(t => t.id === (readTr() ? S.rdTr : S.trs[0])) || {}).dir === "rtl" }),
+    control(cmd, value) {   // the player's own buttons, for a widget pressed while this page is the one reciting
+      if (cmd === "toggle") togglePlay(); else if (cmd === "pause") { if (A.on && !A.paused) togglePlay(); } else if (cmd === "next") skip(1); else if (cmd === "previous") skip(-1);
+      else if (cmd === "repeat") $("#plRepeat").click(); else if (cmd === "speed") setSpeed(+value || 1); else if (cmd === "stop") stopAudio();
+      else if (cmd === "verseRepeat") { A.times = 1; A.repeat = value ? 1 : A.repeat === 1 ? 0 : A.repeat; syncRepeatUi(); }   // repeat-this-verse as picked on a widget or in the car
+    },
   };
   init();
 })();

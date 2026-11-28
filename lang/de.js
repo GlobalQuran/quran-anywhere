@@ -465,5 +465,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} Sure zu speichern", "other": "{n} Suren zu speichern"},
 "Save {n} surahs?": {"one": "{n} Sure speichern?", "other": "{n} Suren speichern?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "Die Rezitation wird von {n} Sure entfernt ({size}). Sie bleibt offline lesbar, und du kannst sie jederzeit wieder hinzufügen.", "other": "Die Rezitation wird von {n} Suren entfernt ({size}). Sie bleiben offline lesbar, und du kannst sie jederzeit wieder hinzufügen."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} gespeicherte Sure ({size}) wird von diesem Gerät entfernt. Du kannst sie jederzeit erneut speichern.", "other": "Alle {n} gespeicherten Suren ({size}) werden von diesem Gerät entfernt. Du kannst sie jederzeit erneut speichern."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} gespeicherte Sure ({size}) wird von diesem Gerät entfernt. Du kannst sie jederzeit erneut speichern.", "other": "Alle {n} gespeicherten Suren ({size}) werden von diesem Gerät entfernt. Du kannst sie jederzeit erneut speichern."},
+"Start reading": "Mit dem Lesen beginnen",
+"Open the app": "App öffnen",
+"Saved surahs play in the app": "Gespeicherte Suren spielen in der App",
+"Continues in the app": "Weiter in der App"
 };

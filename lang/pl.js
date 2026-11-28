@@ -465,5 +465,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} sura do zapisania", "few": "{n} sury do zapisania", "many": "{n} sur do zapisania", "other": "{n} sury do zapisania"},
 "Save {n} surahs?": {"one": "Zapisać {n} surę?", "few": "Zapisać {n} sury?", "many": "Zapisać {n} sur?", "other": "Zapisać {n} sury?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "Recytacja zostanie usunięta z {n} sury ({size}). Nadal można czytać offline i dodać ją ponownie.", "few": "Recytacja zostanie usunięta z {n} sur ({size}). Nadal można czytać offline i dodać ją ponownie.", "many": "Recytacja zostanie usunięta z {n} sur ({size}). Nadal można czytać offline i dodać ją ponownie.", "other": "Recytacja zostanie usunięta z {n} sury ({size}). Nadal można czytać offline i dodać ją ponownie."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} zapisana sura ({size}) zostanie usunięta z urządzenia. Można ją zapisać ponownie.", "few": "Wszystkie {n} zapisane sury ({size}) zostaną usunięte z urządzenia. Można je zapisać ponownie.", "many": "Wszystkie {n} zapisanych sur ({size}) zostanie usuniętych z urządzenia. Można je zapisać ponownie.", "other": "Wszystkie {n} zapisanej sury ({size}) zostaną usunięte z urządzenia. Można je zapisać ponownie."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} zapisana sura ({size}) zostanie usunięta z urządzenia. Można ją zapisać ponownie.", "few": "Wszystkie {n} zapisane sury ({size}) zostaną usunięte z urządzenia. Można je zapisać ponownie.", "many": "Wszystkie {n} zapisanych sur ({size}) zostanie usuniętych z urządzenia. Można je zapisać ponownie.", "other": "Wszystkie {n} zapisanej sury ({size}) zostaną usunięte z urządzenia. Można je zapisać ponownie."},
+"Start reading": "Zacznij czytać",
+"Open the app": "Otwórz aplikację",
+"Saved surahs play in the app": "Zapisane sury odtworzysz w aplikacji",
+"Continues in the app": "Dalszy ciąg w aplikacji"
 };

@@ -484,5 +484,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"other": "저장할 장 {n}개"},
 "Save {n} surahs?": {"other": "{n}개 장을 저장할까요?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"other": "{n}개 장에서 낭송을 삭제합니다({size}). 오프라인으로 계속 읽을 수 있고 언제든 다시 추가할 수 있습니다."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "저장한 {n}개 장({size})을 이 기기에서 삭제합니다. 언제든 다시 저장할 수 있습니다."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "저장한 {n}개 장({size})을 이 기기에서 삭제합니다. 언제든 다시 저장할 수 있습니다."},
+"Start reading": "읽기 시작",
+"Open the app": "앱 열기",
+"Saved surahs play in the app": "저장한 장은 앱에서 재생됩니다",
+"Continues in the app": "앱에서 이어 보기"
 };

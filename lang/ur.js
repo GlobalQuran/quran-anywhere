@@ -485,5 +485,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} سورت محفوظ کرنی ہے", "other": "{n} سورتیں محفوظ کرنی ہیں"},
 "Save {n} surahs?": {"one": "{n} سورت محفوظ کریں؟", "other": "{n} سورتیں محفوظ کریں؟"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "{n} سورت ({size}) سے اس کی تلاوت ہٹا دی جائے گی۔ وہ آف لائن پڑھی جا سکے گی، اور آپ کبھی بھی دوبارہ شامل کر سکتے ہیں۔", "other": "{n} سورتوں ({size}) سے ان کی تلاوت ہٹا دی جائے گی۔ وہ آف لائن پڑھی جا سکیں گی، اور آپ کبھی بھی دوبارہ شامل کر سکتے ہیں۔"},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} محفوظ سورت ({size}) اس آلے سے ہٹا دی جائے گی۔ آپ اسے کبھی بھی دوبارہ محفوظ کر سکتے ہیں۔", "other": "تمام {n} محفوظ سورتیں ({size}) اس آلے سے ہٹا دی جائیں گی۔ آپ انہیں کبھی بھی دوبارہ محفوظ کر سکتے ہیں۔"}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} محفوظ سورت ({size}) اس آلے سے ہٹا دی جائے گی۔ آپ اسے کبھی بھی دوبارہ محفوظ کر سکتے ہیں۔", "other": "تمام {n} محفوظ سورتیں ({size}) اس آلے سے ہٹا دی جائیں گی۔ آپ انہیں کبھی بھی دوبارہ محفوظ کر سکتے ہیں۔"},
+"Start reading": "پڑھنا شروع کریں",
+"Open the app": "ایپ کھولیں",
+"Saved surahs play in the app": "محفوظ سورتیں ایپ میں چلتی ہیں",
+"Continues in the app": "باقی حصہ ایپ میں"
 };

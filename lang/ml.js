@@ -484,5 +484,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "സേവ് ചെയ്യാൻ {n} സൂറത്ത്", "other": "സേവ് ചെയ്യാൻ {n} സൂറത്തുകൾ"},
 "Save {n} surahs?": {"one": "{n} സൂറത്ത് സേവ് ചെയ്യണോ?", "other": "{n} സൂറത്തുകൾ സേവ് ചെയ്യണോ?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "{n} സൂറത്തിൽ നിന്ന് പാരായണം നീക്കും ({size}). ഓഫ്‌ലൈനിൽ വായിക്കാം, എപ്പോഴും വീണ്ടും ചേർക്കാം.", "other": "{n} സൂറത്തുകളിൽ നിന്ന് പാരായണം നീക്കും ({size}). ഓഫ്‌ലൈനിൽ വായിക്കാം, എപ്പോഴും വീണ്ടും ചേർക്കാം."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "സേവ് ചെയ്ത {n} സൂറത്ത് ({size}) ഉപകരണത്തിൽ നിന്ന് നീക്കും. വീണ്ടും സേവ് ചെയ്യാം.", "other": "സേവ് ചെയ്ത {n} സൂറത്തുകളും ({size}) ഉപകരണത്തിൽ നിന്ന് നീക്കും. വീണ്ടും സേവ് ചെയ്യാം."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "സേവ് ചെയ്ത {n} സൂറത്ത് ({size}) ഉപകരണത്തിൽ നിന്ന് നീക്കും. വീണ്ടും സേവ് ചെയ്യാം.", "other": "സേവ് ചെയ്ത {n} സൂറത്തുകളും ({size}) ഉപകരണത്തിൽ നിന്ന് നീക്കും. വീണ്ടും സേവ് ചെയ്യാം."},
+"Start reading": "വായന തുടങ്ങുക",
+"Open the app": "ആപ്പ് തുറക്കുക",
+"Saved surahs play in the app": "സേവ് ചെയ്ത സൂറത്തുകൾ ആപ്പിൽ കേൾക്കാം",
+"Continues in the app": "ബാക്കി ആപ്പിൽ"
 };

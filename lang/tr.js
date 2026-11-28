@@ -483,5 +483,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "Kaydedilecek {n} sure", "other": "Kaydedilecek {n} sure"},
 "Save {n} surahs?": {"one": "{n} sure kaydedilsin mi?", "other": "{n} sure kaydedilsin mi?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "Tilavet {n} sureden kaldırılır ({size}). Çevrimdışı okunmaya devam eder; istediğiniz zaman yeniden ekleyebilirsiniz.", "other": "Tilavet {n} sureden kaldırılır ({size}). Çevrimdışı okunmaya devam eder; istediğiniz zaman yeniden ekleyebilirsiniz."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} kayıtlı sure ({size}) bu cihazdan kaldırılır. İstediğiniz zaman yeniden kaydedebilirsiniz.", "other": "{n} kayıtlı surenin tümü ({size}) bu cihazdan kaldırılır. İstediğiniz zaman yeniden kaydedebilirsiniz."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} kayıtlı sure ({size}) bu cihazdan kaldırılır. İstediğiniz zaman yeniden kaydedebilirsiniz.", "other": "{n} kayıtlı surenin tümü ({size}) bu cihazdan kaldırılır. İstediğiniz zaman yeniden kaydedebilirsiniz."},
+"Start reading": "Okumaya başla",
+"Open the app": "Uygulamayı aç",
+"Saved surahs play in the app": "Kayıtlı sureler uygulamada çalınır",
+"Continues in the app": "Devamı uygulamada"
 };

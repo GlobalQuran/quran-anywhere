@@ -484,5 +484,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"other": "{n} 章待保存"},
 "Save {n} surahs?": {"other": "保存 {n} 章？"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"other": "将从 {n} 章中移除诵读（{size}）。仍可离线阅读，也可随时重新添加。"},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "{n} 个已保存章节（{size}）将从本设备移除。可随时重新保存。"}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "{n} 个已保存章节（{size}）将从本设备移除。可随时重新保存。"},
+"Start reading": "开始阅读",
+"Open the app": "打开应用",
+"Saved surahs play in the app": "已保存的章可在应用中播放",
+"Continues in the app": "在应用中继续阅读"
 };

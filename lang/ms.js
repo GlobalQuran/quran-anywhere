@@ -472,5 +472,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"other": "{n} surah untuk disimpan"},
 "Save {n} surahs?": {"other": "Simpan {n} surah?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"other": "Bacaan dibuang daripada {n} surah ({size}). Masih boleh dibaca luar talian dan boleh ditambah semula bila-bila masa."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "{n} surah disimpan ({size}) dibuang daripada peranti ini. Anda boleh menyimpannya semula bila-bila masa."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "{n} surah disimpan ({size}) dibuang daripada peranti ini. Anda boleh menyimpannya semula bila-bila masa."},
+"Start reading": "Mula membaca",
+"Open the app": "Buka aplikasi",
+"Saved surahs play in the app": "Surah yang disimpan dimainkan dalam aplikasi",
+"Continues in the app": "Bersambung dalam aplikasi"
 };

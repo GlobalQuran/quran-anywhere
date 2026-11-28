@@ -464,5 +464,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"one": "{n} sură de salvat", "few": "{n} sure de salvat", "other": "{n} de sure de salvat"},
 "Save {n} surahs?": {"one": "Salvezi {n} sură?", "few": "Salvezi {n} sure?", "other": "Salvezi {n} de sure?"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"one": "Recitarea se elimină din {n} sură ({size}). Se citește în continuare offline și o poți adăuga oricând.", "few": "Recitarea se elimină din {n} sure ({size}). Se citesc în continuare offline și o poți adăuga oricând.", "other": "Recitarea se elimină din {n} de sure ({size}). Se citesc în continuare offline și o poți adăuga oricând."},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} sură salvată ({size}) se elimină de pe dispozitiv. O poți salva oricând.", "few": "Toate cele {n} sure salvate ({size}) se elimină de pe dispozitiv. Le poți salva oricând.", "other": "Toate cele {n} de sure salvate ({size}) se elimină de pe dispozitiv. Le poți salva oricând."}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"one": "{n} sură salvată ({size}) se elimină de pe dispozitiv. O poți salva oricând.", "few": "Toate cele {n} sure salvate ({size}) se elimină de pe dispozitiv. Le poți salva oricând.", "other": "Toate cele {n} de sure salvate ({size}) se elimină de pe dispozitiv. Le poți salva oricând."},
+"Start reading": "Începe să citești",
+"Open the app": "Deschide aplicația",
+"Saved surahs play in the app": "Surele salvate se redau în aplicație",
+"Continues in the app": "Continuă în aplicație"
 };

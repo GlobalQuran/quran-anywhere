@@ -484,5 +484,9 @@ window.GQ_STRINGS = {
 "{n} surahs to save": {"other": "保存する章：{n}"},
 "Save {n} surahs?": {"other": "{n}章を保存しますか？"},
 "Its recitation is removed from {n} surahs ({size}). They still read offline, and you can add it again any time.": {"other": "{n}章から読誦を削除します（{size}）。オフラインで引き続き読め、いつでも再追加できます。"},
-"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "保存した{n}章（{size}）をこの端末から削除します。いつでも再保存できます。"}
+"All {n} saved surahs ({size}) are removed from this device. You can save them again any time.": {"other": "保存した{n}章（{size}）をこの端末から削除します。いつでも再保存できます。"},
+"Start reading": "読み始める",
+"Open the app": "アプリを開く",
+"Saved surahs play in the app": "保存した章はアプリで再生できます",
+"Continues in the app": "続きはアプリで"
 };
