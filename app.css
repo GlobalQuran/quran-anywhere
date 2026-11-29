@@ -1094,3 +1094,11 @@ html[dir="rtl"] .pgrp, html[dir="rtl"] #plSpeedSeg, html[dir="rtl"] #optSpeed { 
 html[dir="rtl"] h6 > .nat { margin: 0 8px 0 0; } html[dir="rtl"] .lis-t .t small .vl .nat { display: inline-block; } html[dir="rtl"] .vo .nat { margin: 1px 0 0; text-align: right; }
 html[dir="rtl"] #shareMenu blockquote { border-left: 0; border-right: 3px solid var(--gold); }
 html:is(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(bn), :lang(ta), :lang(ml), :lang(th), :lang(zh), :lang(ja), :lang(ko)) :is(.tj-strip .g, .tr-chip, .sv-group span) { font-style: normal; }   /* these scripts have no italics: slanting them only hurts */
+
+/* iPhone zooms the page when a text field with letters under 16px gets the keyboard, and stays zoomed after it closes (right edge cut off). Only iOS (-webkit-touch-callout) on a phone screen
+   (the device width stays the upright width when the phone is turned): iPad, Android and desktop keep their sizes. !important so that no field's own size (site.css, `font:` shorthands) brings it back.
+   Placeholders stay 14px (at 16px they are cut off in the search boxes on a 390px phone). Dropdowns do not zoom the page and keep their size. */
+@supports (-webkit-touch-callout: none) { @media (max-device-width: 599px) {
+  input:not([type=checkbox], [type=radio], [type=range]), textarea { font-size: 16px !important; }
+  input::placeholder { font-size: 14px; }
+} }
