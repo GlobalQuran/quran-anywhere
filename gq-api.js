@@ -55,20 +55,32 @@ window.GQ = (() => {
   const idbGet = async k => { const d = await db(); return d ? new Promise(res => { try { const q = d.transaction("t").objectStore("t").get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }) : undefined; };
   const idbPut = async (k, v) => { const d = await db(); if (d) try { d.transaction("t", "readwrite").objectStore("t").put(v, k); } catch (e) {} };
 
+  /* Corrections to published text: saved copies never expire, so a copy that still shows a known fault is asked for again. The fault is
+     read from the text itself: a corrected copy is never asked for twice, and the old one stays until the new one has arrived. */
+  const joinedBism = a => /^\s*ب[\u064B-\u0652]*س/.test(a[0] || "");   // 95:1 and 97:1 had the Bismillah in front (corrected 28 Nov 2026)
+  const FAULTS = {};
+  ["quran-uthmani", "quran-uthmani-hafs", "quran-simple", "quran-simple-enhanced"].forEach(id => [95, 97].forEach(s => { FAULTS[id + "|" + s] = joinedBism; }));
+
   /* -> { editionId: [ayah 1 text, ayah 2 text, ...] } */
   async function text(surah, ids) {
-    const out = {}, need = [];
+    const out = {}, need = [], old = {};
     for (const id of ids) {
       const k = id + "|" + surah;
       if (mem.has(k)) { out[id] = mem.get(k); continue; }
-      const c = await idbGet(k); if (c) { mem.set(k, c); out[id] = c; } else need.push(id);
+      const c = await idbGet(k);
+      if (c && !(FAULTS[k] && FAULTS[k](c))) { mem.set(k, c); out[id] = c; } else { if (c) old[id] = c; need.push(id); }
     }
     if (need.length) {
-      const d = await get("/v1/surah/" + surah + "/" + need.map(encodeURIComponent).join("%7C")), q = (d && d.quran) || {};
+      const spare = need.every(id => old[id]);   // only corrections to fetch: do not keep the reader waiting, the saved copy can stand in
+      let q = {};
+      try { const d = await get("/v1/surah/" + surah + "/" + need.map(encodeURIComponent).join("%7C"), spare ? { timeout: 5000 } : {}); q = (d && d.quran) || {}; }
+      catch (e) { if (!spare) throw e; }
       for (const id of need) {
-        const o = q[id]; if (!o) continue;
-        const arr = []; Object.values(o).forEach(v => { arr[v.ayah - 1] = v.verse; });
-        mem.set(id + "|" + surah, arr); idbPut(id + "|" + surah, arr); out[id] = arr;
+        const k = id + "|" + surah, arr = [];
+        Object.values(q[id] || {}).forEach(v => { arr[v.ayah - 1] = v.verse; });
+        if (old[id] && arr.length !== old[id].length) { mem.set(k, old[id]); out[id] = old[id]; continue; }   // no complete new text: try again next time the reader is opened
+        if (!q[id]) continue;
+        mem.set(k, arr); idbPut(k, arr); out[id] = arr;
       }
     }
     return out;
