@@ -224,7 +224,8 @@ Bug reports, interface translations, accessibility fixes and pull requests are w
 ## Credits and licence
 
 - Mushaf page fonts and word data: [Quran.com](https://quran.com). Arabic fonts: Amiri Quran, KFGQPC Naskh, Me Quran. Surah title font and ornaments: Global Quran.
-- The code is released under the **Simple Public License 2.0**, as in earlier releases; fonts and data keep their own licences.
+- The code is released under the **[Apache License 2.0](LICENSE)**. The names "Global Quran" and "Quran Anywhere" and their logos are not part of that licence, so if you build on this code, please give your app its own name. Fonts, the Quran text, translations and recitations keep their own licences.
+- Until December 2026 the code was released under the Simple Public License 2.0. Copies taken before then keep the licence they came with.
 
 <div align="center">
 
