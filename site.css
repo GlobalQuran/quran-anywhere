@@ -74,6 +74,11 @@ html.site-on .app { height: auto; flex: 1 1 0; min-height: 0; }
 .ap-foot small { display: inline-flex; align-items: center; gap: 6px; color: #5f6a68; } .ap-foot svg { flex: none; }
 .apppop .ap-foot a, .apppop .ap-all { color: #7a6220; font-weight: 700; white-space: nowrap; }
 @media (max-width: 359px) { .ap-list { grid-template-columns: minmax(0, 1fr); } }
+.ap-ms { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 10px 12px; border: 1px dashed #c9a944; border-radius: 10px; background: #fff8e4; font-size: 13px; }
+.ap-ms:hover { border-style: solid; }
+.ap-ms img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+.ap-ms b { display: block; font-size: 13.5px; } .ap-ms small { display: block; color: #5f6a68; }
+.ap-ms em { margin-inline-start: auto; flex: none; font-style: normal; font-weight: 700; color: #7a6220; white-space: nowrap; }
 
 /* the line at the foot of the Offline panel */
 .op-app { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r); border: 1px dashed var(--gold); background: var(--sel); color: var(--head); text-decoration: none; font-size: 13px; line-height: 1.35; }

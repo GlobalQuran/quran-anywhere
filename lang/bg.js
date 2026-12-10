@@ -508,5 +508,8 @@ window.GQ_STRINGS = {
 "Every surah and voice, in the Mac app": "Всяка сура и глас в приложението за Mac",
 "Get it": "Изтегли",
 "Global Quran app": "Приложение Global Quran",
-"Offline, widgets, Android Auto": "Офлайн, уиджети, Android Auto"
+"Offline, widgets, Android Auto": "Офлайн, уиджети, Android Auto",
+"Prayer times and adhan": "Времена за молитва и езан",
+"MuslimSalat apps, from the same team": "Приложенията MuslimSalat, от същия екип",
+"See them": "Вижте ги"
 };

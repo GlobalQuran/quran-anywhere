@@ -122,7 +122,7 @@
 
   function siteCss() {
     if (document.getElementById("gqSiteCss")) return;
-    const l = document.createElement("link"); l.id = "gqSiteCss"; l.rel = "stylesheet"; l.href = "site.css?v=8"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.id = "gqSiteCss"; l.rel = "stylesheet"; l.href = "site.css?v=9"; document.head.appendChild(l);
   }
 
   /* ---------- get the app: the list (data/apps.json), the top bar menu's panel, the Android card, the sidebar row, the Offline panel line ----------
@@ -183,7 +183,8 @@
               const l = live(id) || (id === "windows" ? live("linux") : null);
               const href = l ? l.url : PAGE + "#app-" + id, sub = l ? (STORE[l.store] || t("Download")) : t("Coming soon");
               return `<a href="${E(href)}"${l || embedded ? ' target="_blank" rel="noopener"' : ""} data-gqapp="menu" data-app="${id}"><span class="ap-ic">${svg(ic)}</span><span><b>${E(t(name))}</b><small>${E(sub)}</small></span></a>`;
-            }).join("") + `</div><div class="ap-foot"><small>${svg("car", 15)}${E(t("CarPlay and Android Auto built in"))}</small><a href="${E(PAGE)}"${TGT} data-gqapp="menu" data-app="all">${E(t("All apps"))} ›</a></div>`;
+            }).join("") + `</div><div class="ap-foot"><small>${svg("car", 15)}${E(t("CarPlay and Android Auto built in"))}</small><a href="${E(PAGE)}"${TGT} data-gqapp="menu" data-app="all">${E(t("All apps"))} ›</a></div>` +
+            `<a class="ap-ms" href="https://muslimsalat.com/apps" target="_blank" rel="noopener" data-gqapp="menu" data-app="muslimsalat"><img src="${E(new URL("img/icons/muslimsalat-192.png", document.baseURI).href)}" alt="" width="30" height="30"><span><b>${E(t("Prayer times and adhan"))}</b><small>${E(t("MuslimSalat apps, from the same team"))}</small></span><em>${E(t("See them"))} ›</em></a>`;
         });
       },
       /* one line at the foot of the Offline panel (offline.js asks for it): the app keeps the whole Quran offline */
