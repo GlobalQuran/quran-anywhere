@@ -1844,6 +1844,7 @@
       if (cmd === "toggle") togglePlay(); else if (cmd === "pause") { if (A.on && !A.paused) togglePlay(); } else if (cmd === "next") skip(1); else if (cmd === "previous") skip(-1);
       else if (cmd === "repeat") $("#plRepeat").click(); else if (cmd === "speed") setSpeed(+value || 1); else if (cmd === "stop") stopAudio();
       else if (cmd === "verseRepeat") { A.times = 1; A.repeat = value ? 1 : A.repeat === 1 ? 0 : A.repeat; syncRepeatUi(); }   // repeat-this-verse as picked on a widget or in the car
+      else if (cmd === "voices" && value) { if (typeof value.reciter === "string" && value.reciter !== A.reciter) setReciter(value.reciter); if (typeof value.rtr === "string" && value.rtr !== A.trRec) setTrRec(value.rtr); }   // the Quran reciter ("" = none) and translation voice picked in the car
     },
   };
   init();
