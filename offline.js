@@ -276,6 +276,7 @@ window.GQOff = (() => {
         <button type="button" class="ob pri wide" data-oa="save" data-n="${n}">${ic("cloud")}${T("Save")} · ${fmt(costOf(n))}</button>${lib}`;
     }
     if (!online() && st === "none") h += `<p class="op-note">${ic("nowifi")}${T("You are offline. Saving starts when the connection returns.")}</p>`;
+    if (window.GQApps && GQApps.offRow) h += GQApps.offRow();   // globalquran.com only (site.js): the app keeps the whole Quran offline
     const key = h.replace(/(data-d="pt">)[^<]*/, "$1").replace(/(data-d="pb" style="width:)[\d.]+/, "$1");   // progress alone never redraws the panel (a click on its buttons would be lost)
     if (el.dataset.h !== key) { el.dataset.h = key; const f = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset.oa : ""; el.innerHTML = h; if (f) { const x = $(`[data-oa="${f}"]`, el); x && x.focus({ preventScroll: true }); } }
     else { const t = $("[data-d=pt]", el), b = $("[data-d=pb]", el); if (t && state(n) === "busy") t.textContent = `${pc(pct(n))} · ${fmt(Q.cost[n] || 0)}`; if (b) b.style.width = (state(n) === "busy" ? pct(n) : 0) + "%"; }

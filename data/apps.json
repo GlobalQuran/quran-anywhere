@@ -1,0 +1,60 @@
+{
+  "about": "Every Global Quran app, in one place. Read by apps.html (globalquran.com/apps) and the Get the app menu and prompts in site.js. status: live = link works; review = submitted, shown with its tag and no link; soon = not submitted yet. A download with no url shows as coming soon. See rules/site.md.",
+  "page": "https://globalquran.com/apps",
+  "github": "https://github.com/GlobalQuran",
+  "groups": [
+    { "id": "phones", "name": "Phone and tablet", "sub": "Read, listen and save surahs for offline.", "icon": "phone",
+      "note": { "icon": "car", "text": "In the car: CarPlay and Android Auto are built into these two apps." },
+      "apps": [
+        { "id": "ios", "name": "iPhone and iPad", "sub": "iOS 15 or later · home screen widgets", "icon": "phone",
+          "links": [ { "store": "apple", "status": "live", "url": "https://apps.apple.com/app/global-quran-read-listen/id6837541898" } ] },
+        { "id": "android", "name": "Android phones and tablets", "sub": "Android 7 or later", "icon": "tablet",
+          "links": [ { "store": "play", "status": "live", "url": "https://play.google.com/store/apps/details?id=com.globalquran.official" } ] }
+      ] },
+    { "id": "computers", "name": "Computer", "sub": "A window of its own, keyboard shortcuts, offline.", "icon": "laptop",
+      "apps": [
+        { "id": "mac", "name": "Mac", "sub": "Apple silicon and Intel", "icon": "laptop",
+          "links": [ { "store": "mac", "status": "live", "url": "https://apps.apple.com/app/global-quran-read-listen/id6837541898" } ] },
+        { "id": "windows", "name": "Windows", "sub": "Windows 10 and 11 · Intel/AMD and ARM", "icon": "windows",
+          "links": [ { "store": "download", "label": "Download .exe", "size": "245 MB", "status": "soon", "url": "" },
+                     { "store": "msstore", "status": "soon", "url": "" } ] },
+        { "id": "linux", "name": "Linux", "sub": "AppImage: download, allow to run, open", "icon": "linux",
+          "links": [ { "store": "download", "label": "x64", "size": "132 MB", "status": "soon", "url": "" },
+                     { "store": "download", "label": "ARM64", "size": "133 MB", "status": "soon", "url": "", "ghost": true } ] }
+      ] },
+    { "id": "tv", "name": "TV", "sub": "Listen together, with the verse large on the screen.", "icon": "tv",
+      "apps": [
+        { "id": "appletv", "name": "Apple TV", "sub": "tvOS 17 or later", "icon": "tv",
+          "links": [ { "store": "apple", "status": "live", "url": "https://apps.apple.com/app/global-quran-tv/id6838314162" } ] },
+        { "id": "androidtv", "name": "Android TV and Google TV", "sub": "Sony, Philips, TCL, Chromecast…", "icon": "tv",
+          "links": [ { "store": "play", "status": "review", "url": "https://play.google.com/store/apps/details?id=com.globalquran.tv" } ] },
+        { "id": "lgtv", "name": "LG TV", "sub": "webOS, Full HD and 4K", "icon": "tv",
+          "links": [ { "store": "lg", "status": "review", "url": "" } ] }
+      ] },
+    { "id": "watch", "name": "Watch", "sub": "Listen from your wrist: pick a surah and it plays.", "icon": "watch",
+      "apps": [
+        { "id": "applewatch", "name": "Apple Watch", "sub": "watchOS 10 or later", "icon": "watch",
+          "links": [ { "store": "apple", "status": "live", "url": "https://apps.apple.com/app/global-quran-watch/id6838309842" } ] },
+        { "id": "wearos", "name": "Wear OS", "sub": "Pixel Watch, Galaxy Watch…", "icon": "roundwatch",
+          "links": [ { "store": "play", "status": "review", "url": "https://play.google.com/store/apps/details?id=com.globalquran.watch" } ] }
+      ] },
+    { "id": "headsets", "name": "Headset", "sub": "The Quran around you, in your room or in Makkah.", "icon": "vr",
+      "apps": [
+        { "id": "vision", "name": "Apple Vision Pro", "sub": "visionOS 26 or later", "icon": "vr",
+          "links": [ { "store": "apple", "status": "live", "url": "https://apps.apple.com/app/global-quran-vision/id6832748877" } ] },
+        { "id": "quest", "name": "Meta Quest", "sub": "Or open quest.globalquran.com in the Quest Browser", "web": "https://quest.globalquran.com", "icon": "vr",
+          "links": [ { "store": "meta", "status": "live", "url": "https://www.meta.com/experiences/1483610931493249/" } ] }
+      ] },
+    { "id": "web", "name": "Website and AI", "sub": "Nothing to install.", "icon": "globe",
+      "apps": [
+        { "id": "web", "name": "Read online", "sub": "Any browser, any device", "icon": "book",
+          "links": [ { "store": "link", "label": "GlobalQuran.com", "status": "live", "url": "https://globalquran.com/" } ] },
+        { "id": "wordpress", "name": "WordPress plugin", "sub": "The Quran and a verse of the day on your site", "icon": "wordpress",
+          "links": [ { "store": "wordpress", "status": "live", "url": "https://wordpress.org/plugins/globalquran/" } ] },
+        { "id": "embed", "name": "Add it to any website", "sub": "Two lines of code", "icon": "code",
+          "links": [ { "store": "link", "label": "Embed code", "status": "live", "url": "https://docs.globalquran.com/embed" } ] },
+        { "id": "mcp", "name": "In Claude, ChatGPT and other AI", "sub": "Our MCP server gives assistants the Quran", "icon": "sparkle",
+          "links": [ { "store": "link", "label": "Set it up", "status": "live", "url": "https://docs.globalquran.com/mcp" } ] }
+      ] }
+  ]
+}

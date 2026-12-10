@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>Apps · Global Quran</title>
+<meta name="description" content="Free Global Quran apps for iPhone, iPad, Android, Mac, Windows, Linux, Apple TV, Android TV, LG TV, Apple Watch, Wear OS, Apple Vision Pro and Meta Quest. No ads, works offline.">
+<link rel="canonical" href="https://globalquran.com/apps">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1a2224">
+<meta name="apple-itunes-app" content="app-id=6837541898">
+<meta property="og:title" content="Global Quran on every screen">
+<meta property="og:description" content="Free apps for phone, computer, TV, watch and headset. No ads, works offline.">
+<meta property="og:url" content="https://globalquran.com/apps">
+<meta property="og:image" content="https://globalquran.com/img/og.jpg">
+<script>
+/* the same day / night choice as the reader (gq2.theme = day | night | auto) */
+(function () {
+  var t = null; try { t = localStorage.getItem("gq2.theme"); } catch (e) {}
+  if (t === "night" || (t !== "day" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("night");
+}());
+</script>
+<style>
+/* A standalone page in the reader's own look (same tokens as app.css and privacy.html). The list itself is data/apps.json; see rules/site.md. */
+@font-face { font-family: "AmiriQuran"; src: url(/fonts/AmiriQuran-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Fontin"; font-weight: 700; src: url(/fonts/Fontin-Bold.ttf); font-display: swap; }
+:root {
+  --gold: #a58a3a; --gold-fill: #866e1f; --accent: #d5b75b; --cite: #7a6220;
+  --ink: #131313; --tr-ink: #3f3f3f; --line: #d4d2c8; --head: #2b2b2b; --mute: #586160;
+  --paper-c: #fbfbf9; --row: #fff;
+  --ctl-bg: rgba(255,255,255,.55); --ctl-hover: rgba(165,138,58,.14); --sel: rgba(165,138,58,.2);
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --brand: Fontin, Georgia, serif;
+  --t: .18s; --r: 10px;
+  --bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'><g fill='none' stroke='%23fff' stroke-opacity='.14' stroke-width='.9'><circle cx='56' cy='56' r='34'/><circle cx='0' cy='0' r='34'/><circle cx='112' cy='0' r='34'/><circle cx='0' cy='112' r='34'/><circle cx='112' cy='112' r='34'/><circle cx='56' cy='56' r='6'/></g></svg>") center top / 112px 112px, linear-gradient(180deg, #6f8584 0, #a3b3ab 40%, #ced8ce 100%);
+  --on-bg: #1f2a2b; --on-bg-soft: rgba(31,42,43,.78);
+  --btn: #141a1b; --btn-ink: #fff;
+}
+html.night {
+  --ink: #efe9d6; --tr-ink: #c2cac8; --line: #465052; --head: #e6e9e7; --cite: #cfb35a; --mute: #aab5b3;
+  --paper-c: #2e383a; --row: #263032;
+  --ctl-bg: rgba(255,255,255,.06); --ctl-hover: rgba(213,183,91,.16); --sel: rgba(213,183,91,.18);
+  --bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'><g fill='none' stroke='%23debe60' stroke-opacity='.08' stroke-width='.9'><circle cx='56' cy='56' r='34'/><circle cx='0' cy='0' r='34'/><circle cx='112' cy='0' r='34'/><circle cx='0' cy='112' r='34'/><circle cx='112' cy='112' r='34'/><circle cx='56' cy='56' r='6'/></g></svg>") center top / 112px 112px, linear-gradient(180deg, #1d2a2d 0, #141e20 45%, #0d1516 100%);
+  --on-bg: #e9efee; --on-bg-soft: rgba(233,239,238,.74);
+  --btn: #f2efe4; --btn-ink: #141a1b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; min-height: 100vh; background: #1d2628; background: var(--bg); background-attachment: fixed; color: var(--tr-ink); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+a { color: var(--cite); text-underline-offset: 3px; } html.night a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+svg.i { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.wrap { width: min(1100px, 100%); margin: 0 auto; padding: 18px 20px 64px; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 18px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 19px; border: 1px solid transparent; background: var(--ctl-bg); color: var(--on-bg); font: 700 13px var(--ui); text-decoration: none; cursor: pointer; backdrop-filter: blur(6px); transition: background var(--t), border-color var(--t); white-space: nowrap; }
+html:not(.night) .pill { border-color: rgba(31,42,43,.14); }
+.pill:hover { background: var(--ctl-hover); border-color: var(--gold); }
+html.night a.pill, a.pill { color: var(--on-bg); }
+.pill svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero { text-align: center; margin: 0 0 22px; color: var(--on-bg); }
+.brand { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.brand .ar { display: inline-block; padding: 0 .18em; font: 40px/1.5 "AmiriQuran", serif; background: linear-gradient(180deg, #c9a944, #7d6318); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.night .brand .ar { background-image: linear-gradient(180deg, #f3de98, #c9a944); }
+.brand .en { font: 700 12px/1 var(--brand); letter-spacing: 3px; color: var(--on-bg); opacity: .85; }
+.hero h1 { margin: 4px 0 6px; font: 700 clamp(32px, 6vw, 46px)/1.1 var(--brand); }
+.hero p { margin: 0 auto; max-width: 36em; font: 17px/1.55 var(--serif); font-style: italic; color: var(--on-bg-soft); }
+.orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px auto 0; color: var(--gold); }
+.orn::before, .orn::after { content: ""; width: min(90px, 22vw); height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.orn::after { transform: scaleX(-1); }
+.orn i { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+.why { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 16px 0 0; padding: 0; list-style: none; font: 700 13px var(--ui); color: var(--on-bg); }
+.why li { display: inline-flex; align-items: center; gap: 6px; } .why svg.i { width: 16px; height: 16px; color: var(--gold-fill); }
+html.night .why svg.i { color: var(--accent); }
+
+.card { padding: 22px 24px 18px; border: 1px solid var(--gold); border-radius: 8px; background: var(--paper-c); box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 0 0 4px var(--paper-c), inset 0 0 0 5px rgba(165,138,58,.28); }
+html.night .card { box-shadow: 0 12px 30px rgba(0,0,0,.4), inset 0 0 0 4px var(--paper-c), inset 0 0 0 5px rgba(213,183,91,.22); }
+.card h2 { margin: 0 0 2px; font: 700 22px/1.25 var(--brand); color: var(--head); display: flex; align-items: center; gap: 10px; }
+.card > p.sub { margin: 0 0 12px; font: 15px/1.5 var(--serif); font-style: italic; color: var(--mute); }
+.ic { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--sel); color: var(--cite); }
+.card h2 .ic { width: 34px; height: 34px; }
+
+/* the visitor's own device */
+.mine { display: flex; align-items: center; gap: 24px; margin: 0 0 22px; padding: 22px 26px; }
+.mine[hidden] { display: none; }
+.mine .app { width: 92px; height: 92px; border-radius: 22px; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.mine .txt { flex: 1; min-width: 0; }
+.mine .eyebrow { font: 700 11px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--cite); }
+.mine h2 { margin: 6px 0 4px; font-size: 26px; }
+.mine p { margin: 0 0 12px; font: 16px/1.5 var(--serif); color: var(--tr-ink); }
+.mine .btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mine .also { font: 13px var(--ui); color: var(--mute); }
+.qr { flex: none; display: flex; align-items: center; gap: 14px; padding-inline-start: 24px; border-inline-start: 1px solid var(--line); }
+.qr[hidden] { display: none; }
+.qr img { width: 112px; height: 112px; padding: 6px; background: #fff; border-radius: 8px; border: 1px solid var(--line); image-rendering: pixelated; }
+.qr b { display: block; color: var(--head); font-size: 15px; } .qr small { display: block; max-width: 150px; color: var(--mute); font-size: 13px; line-height: 1.4; margin-top: 3px; }
+
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; }
+.jump .pill { height: 36px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--row); }
+.row .nm { flex: 1 1 190px; min-width: 0; }
+.row .nm b { display: block; color: var(--head); font-size: 15.5px; line-height: 1.3; }
+.row .nm small { display: block; color: var(--mute); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+.row .bt { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; margin-inline-start: auto; }
+.sbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 11px; border-radius: 10px; border: 1px solid var(--btn); background: var(--btn); color: var(--btn-ink) !important; text-decoration: none; white-space: nowrap; transition: transform var(--t), box-shadow var(--t); }
+.sbtn:hover { box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+.sbtn:active { transform: scale(.98); }
+.sbtn span { display: flex; flex-direction: column; line-height: 1.1; }
+.sbtn small { font: 10.5px var(--ui); opacity: .85; } .sbtn em { font: 700 15px var(--ui); font-style: normal; letter-spacing: -.01em; }
+.sbtn.gold { background: linear-gradient(#f4dd8f, #c9a944); border-color: #b39437; color: #2a2208 !important; }
+.sbtn.ghost { background: transparent; color: var(--head) !important; border-color: var(--line); }
+.sbtn.ghost:hover { border-color: var(--gold); }
+.sbtn.big { min-height: 52px; padding: 0 18px 0 14px; } .sbtn.big em { font-size: 17px; }
+.soon { display: inline-flex; align-items: center; min-height: 30px; padding: 0 11px; border-radius: 15px; border: 1px dashed var(--gold); color: var(--cite); font: 700 12px var(--ui); white-space: nowrap; }
+.note { margin: 6px 2px 0; font-size: 13px; color: var(--mute); display: flex; gap: 8px; align-items: center; }
+.note svg.i { width: 16px; height: 16px; color: var(--gold); }
+.foot { margin: 26px 0 0; text-align: center; color: var(--on-bg); font: 14px var(--ui); }
+.foot a { color: var(--on-bg) !important; font-weight: 700; }
+noscript ul { background: var(--paper-c); padding: 16px 32px; border-radius: 8px; }
+
+@media (max-width: 760px) {
+  .wrap { padding-top: 14px; padding-bottom: 48px; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .mine { align-items: flex-start; gap: 14px; padding: 20px 16px; }
+  .mine .app { width: 60px; height: 60px; border-radius: 14px; }
+  .mine h2 { font-size: 22px; }
+  .qr { display: none; }
+  .card { padding: 18px 16px 14px; }
+  .row .bt { width: 100%; justify-content: flex-start; padding-inline-start: 54px; margin-inline-start: 0; }
+  .jump { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin: 0 -14px 18px; padding: 0 14px; scrollbar-width: none; }
+  .jump .pill { flex: none; }
+  .hero h1 { font-size: 34px; } .hero p { font-size: 16px; }
+  .why { gap: 6px 14px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pill, .sbtn { transition: none; } }
+@media (forced-colors: active) { .sbtn, .soon, .row { border: 1px solid CanvasText; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="pill" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to the Quran</a>
+    <button class="pill" id="theme" type="button" aria-label="Switch between day and night"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="themeIcon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span id="themeTxt">Night</span></button>
+  </div>
+
+  <header class="hero">
+    <a class="brand" href="/" aria-label="Global Quran home"><span class="ar" lang="ar">العالمي</span><span class="en">GLOBAL QURAN</span></a>
+    <h1>Global Quran on every screen</h1>
+    <p>The same reader on your phone, computer, TV, watch and headset. Pick up where you stopped, on any of them.</p>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <ul class="why">
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Free</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No ads</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Works offline</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Open source</li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="card mine" id="mine" hidden aria-label="For this device"></section>
+    <nav class="jump" id="jump" aria-label="Devices"></nav>
+    <div class="grid" id="grid"></div>
+    <noscript>
+      <ul>
+        <li><a href="https://apps.apple.com/app/global-quran-read-listen/id6837541898">iPhone, iPad and Mac: App Store</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.globalquran.official">Android: Google Play</a></li>
+        <li><a href="https://apps.apple.com/app/global-quran-tv/id6838314162">Apple TV: App Store</a></li>
+        <li><a href="https://apps.apple.com/app/global-quran-watch/id6838309842">Apple Watch: App Store</a></li>
+        <li><a href="https://apps.apple.com/app/global-quran-vision/id6832748877">Apple Vision Pro: App Store</a></li>
+        <li><a href="https://www.meta.com/experiences/1483610931493249/">Meta Quest: Meta Horizon Store</a></li>
+        <li><a href="https://wordpress.org/plugins/globalquran/">WordPress plugin</a></li>
+      </ul>
+    </noscript>
+  </main>
+
+  <p class="foot">Every app is free, has no ads, and its code is open: <a href="https://github.com/GlobalQuran">see them all on GitHub</a></p>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme"), txt = document.getElementById("themeTxt"), ico = document.getElementById("themeIcon");
+  var MOON = "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z", SUN = "M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z";
+  function show() { var n = root.classList.contains("night"); txt.textContent = n ? "Day" : "Night"; ico.setAttribute("d", n ? SUN : MOON); }
+  btn.addEventListener("click", function () {
+    var n = !root.classList.contains("night"); root.classList.toggle("night", n);
+    try { localStorage.setItem("gq2.theme", n ? "night" : "day"); } catch (e) {}
+    show();
+  });
+  show();
+}());
+
+/* the list: data/apps.json, drawn here so the page and the reader's "Get the app" menu never disagree */
+(function () {
+  "use strict";
+  var I = {
+    phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    tablet: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 6.5h6"/>',
+    laptop: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19.5h21"/>',
+    windows: '<path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"/>',
+    linux: '<path d="M12 3c-2.5 0-3.5 2.5-3.5 5 0 2-1.5 3.5-2.8 5.5C4.4 15.6 4 17.6 5 19.5h14c1-1.9.6-3.9-.7-6C17 11.5 15.5 10 15.5 8c0-2.5-1-5-3.5-5z"/><circle cx="10.4" cy="7.6" r=".6"/><circle cx="13.6" cy="7.6" r=".6"/>',
+    tv: '<rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8"/>',
+    watch: '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-3.5h4L15 6M9 18l1 3.5h4l1-3.5"/>',
+    roundwatch: '<circle cx="12" cy="12" r="6"/><path d="M9 6.6l1-4h4l1 4M9 17.4l1 4h4l1-4"/>',
+    vr: '<path d="M3 9.5C3 8 4 7 5.5 7h13C20 7 21 8 21 9.5V14c0 1.5-1 2.5-2.5 2.5H16l-2-2.5h-4l-2 2.5H5.5C4 16.5 3 15.5 3 14z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/>',
+    book: '<path d="M4 5.5c2.5-1 5-1 8 .8 3-1.8 5.5-1.8 8-.8V19c-2.5-1-5-1-8 .8-3-1.8-5.5-1.8-8-.8z"/><path d="M12 6.3v13.5"/>',
+    wordpress: '<circle cx="12" cy="12" r="9"/><path d="M5 8l4 11 3-8 3 8 4-11M4 8h4M16 8h4"/>',
+    code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    car: '<rect x="3" y="9" width="18" height="8" rx="3"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M6 9l2-4h8l2 4"/>',
+    dl: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+    play: '<path d="M5 3.5v17l14-8.5z"/>',
+    meta: '<path d="M3 15c0-4 2-7 4.5-7 3 0 4.5 8 7.5 8 2 0 3-1.5 3-3.5S17 8 15 8c-2.5 0-4 4-6 6.5C8 15.8 7 16 6 16c-1.8 0-3-.5-3-1z"/>'
+  };
+  var STORE = {   // [small line, big line, icon]
+    apple: ["Download on the", "App Store", "dl"], mac: ["Download on the", "Mac App Store", "dl"], play: ["Get it on", "Google Play", "play"],
+    meta: ["Get it on the", "Meta Horizon Store", "meta"], lg: ["", "LG Content Store", "tv"], msstore: ["", "Microsoft Store", "windows"],
+    wordpress: ["Install from", "WordPress.org", ""], download: ["", "Download", "dl"], link: ["", "", ""]
+  };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var svg = function (k) { return I[k] ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>" : ""; };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function button(l, big) {
+    var s = STORE[l.store] || STORE.link, small = l.size || s[0], label = l.label || s[1];
+    if (l.status !== "live" || !l.url) return '<span class="soon">' + esc(label) + " · " + (l.status === "review" ? "in review" : "coming soon") + "</span>";
+    var cls = "sbtn" + (l.store === "download" ? (l.ghost ? " ghost" : " gold") : (l.store === "link" || l.store === "wordpress" ? " ghost" : "")) + (big ? " big" : "");
+    return '<a class="' + cls + '" href="' + esc(l.url) + '"' + (l.store === "download" ? " download" : "") + ">" + svg(s[2]) +
+      "<span>" + (small ? "<small>" + esc(small) + "</small>" : "") + "<em>" + esc(label) + "</em></span></a>";
+  }
+  function buttons(a) {   // downloads that are not out yet collapse into one "coming soon"
+    var out = [], soonDl = false;
+    a.links.forEach(function (l) {
+      if (l.store === "download" && (l.status !== "live" || !l.url)) { if (!soonDl) { soonDl = true; out.push('<span class="soon">Download · coming soon</span>'); } return; }
+      out.push(button(l));
+    });
+    return out.join("");
+  }
+  function row(a) {
+    var sub = esc(a.sub);
+    if (a.web) sub = sub.replace(esc(a.web.replace(/^https?:\/\//, "")), '<a href="' + esc(a.web) + '">' + esc(a.web.replace(/^https?:\/\//, "")) + "</a>");
+    return '<div class="row" id="app-' + esc(a.id) + '"><span class="ic">' + svg(a.icon) + '</span><div class="nm"><b>' + esc(a.name) + "</b><small>" + sub + '</small></div><div class="bt">' + buttons(a) + "</div></div>";
+  }
+
+  /* which device is this? Only to put its own app first; nothing is stored or sent */
+  function device() {
+    var ua = navigator.userAgent || "", touch = navigator.maxTouchPoints > 1;
+    if (/OculusBrowser|Quest/i.test(ua)) return "quest";
+    if (/iPhone|iPod/.test(ua) || /iPad/.test(ua) || (/Macintosh/.test(ua) && touch)) return "ios";
+    if (/Android/.test(ua)) return /TV|AFT|BRAVIA/i.test(ua) ? "androidtv" : "android";
+    if (/Web0S|webOS/i.test(ua)) return "lgtv";
+    if (/Macintosh/.test(ua)) return "mac";
+    if (/Windows/.test(ua)) return "windows";
+    if (/Linux|X11|CrOS/.test(ua)) return "linux";
+    return "";
+  }
+  var MINE = {
+    ios: ["For this iPhone or iPad", "Global Quran for iPhone and iPad", "Offline reading and listening, widgets on your home screen, and CarPlay in the car."],
+    android: ["For this phone", "Global Quran for Android", "Offline reading and listening, widgets on your home screen, and Android Auto in the car."],
+    mac: ["For this Mac", "Global Quran for Mac", "Read in the Mushaf lettering with tajweed colours, listen verse by verse, and keep surahs for when you are offline."],
+    windows: ["For this PC", "Global Quran for Windows", "Read in the Mushaf lettering with tajweed colours, listen verse by verse, and keep surahs for when you are offline."],
+    linux: ["For this computer", "Global Quran for Linux", "Read in the Mushaf lettering with tajweed colours, listen verse by verse, and keep surahs for when you are offline."],
+    quest: ["For this headset", "Global Quran for Meta Quest", "The Quran around you, verse by verse, in your own room."],
+    androidtv: ["For this TV", "Global Quran TV", "Listen together, with the verse large on the screen."],
+    lgtv: ["For this TV", "Global Quran TV for LG", "Listen together, with the verse large on the screen."]
+  };
+  var PHONE = { ios: 1, android: 1 };
+
+  function draw(d) {
+    var all = {}; d.groups.forEach(function (g) { g.apps.forEach(function (a) { all[a.id] = a; }); });
+    $("jump").innerHTML = d.groups.map(function (g) { return '<a class="pill" href="#' + esc(g.id) + '">' + esc(g.name) + "</a>"; }).join("");
+    $("grid").innerHTML = d.groups.map(function (g) {
+      return '<section class="card" id="' + esc(g.id) + '" aria-labelledby="h-' + esc(g.id) + '"><h2 id="h-' + esc(g.id) + '"><span class="ic">' + svg(g.icon) + "</span>" + esc(g.name) + '</h2><p class="sub">' + esc(g.sub) + "</p>" +
+        g.apps.map(row).join("") + (g.note ? '<p class="note">' + svg(g.note.icon) + esc(g.note.text) + "</p>" : "") + "</section>";
+    }).join("");
+
+    var dev = device(), m = MINE[dev], a = all[dev];
+    if (!m || !a) return;
+    var live = a.links.filter(function (l) { return l.status === "live" && l.url; }), qr = !PHONE[dev] && dev !== "quest";
+    var btns = live.length ? live.map(function (l) { return button(l, true); }).join("") + '<span class="also">Free · no ads</span>'
+      : buttons(a) + '<span class="also">Meanwhile, <a href="/">read online</a> or get the phone app.</span>';
+    var el = $("mine");
+    el.innerHTML = '<img class="app" src="/img/icons/icon-512.png" alt="" width="92" height="92"><div class="txt"><div class="eyebrow">' + esc(m[0]) + "</div><h2>" + esc(m[1]) + "</h2><p>" + esc(m[2]) + '</p><div class="btns">' + btns + "</div></div>" +
+      (qr ? '<div class="qr"><img src="/img/apps-qr.svg" alt="QR code for globalquran.com/apps" width="112" height="112"><div><b>On your phone?</b><small>Scan with the camera to get the iPhone or Android app.</small></div></div>' : "");
+    el.hidden = false;
+  }
+  fetch("/data/apps.json").then(function (r) { return r.json(); }).then(draw).catch(function () {});
+}());
+</script>
+</body>
+</html>
