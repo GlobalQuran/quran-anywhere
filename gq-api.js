@@ -15,12 +15,15 @@ window.GQ = (() => {
   const qs = new URLSearchParams(location.search);
   const cfg = { base: String(window.GQ_API_URL || qs.get("api") || "https://api.globalquran.com").replace(/\/+$/, ""), key: window.GQ_API_KEY || qs.get("key") || "",
     app: String(typeof window.GQ_APP === "string" && window.GQ_APP || qs.get("app") || "v5").toLowerCase().replace(/[^a-z0-9_.-]/g, "") };   // GQ_APP is an object in the apps (native.js): only a string counts here
-  /* an embedded reader (embed.js, iframe on globalquran.com) calls the API as globalquran.com, so it says which site embeds it (?from=), and the API lists that site */
-  const from = qs.get("embed") === "1" ? String(qs.get("from") || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 190) : "";
+  /* an embedded reader (embed.js, iframe on globalquran.com) calls the API as globalquran.com, so it says which site embeds it (?from=), and the API lists that site;
+     ?embed_page= is the page it is on (no query), so the admin can see where the reader is used; the API trusts it only when it is on the ?from= site */
+  const embed = qs.get("embed") === "1";
+  const from = embed ? String(qs.get("from") || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 190) : "";
+  const embedPage = (() => { if (!embed || !from) return ""; try { const u = new URL(String(qs.get("embed_page") || "")); return /^https?:$/.test(u.protocol) && u.hostname === from ? (u.origin + u.pathname).slice(0, 300) : ""; } catch (e) { return ""; } })();
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   async function get(path, { timeout = 20000 } = {}) {
-    const extra = cfg.key ? "key=" + encodeURIComponent(cfg.key) : from ? "from=" + from : "";   // with a key the API already knows who it is
+    const extra = [cfg.key ? "key=" + encodeURIComponent(cfg.key) : "", from ? "from=" + from : "", embedPage ? "embed_page=" + encodeURIComponent(embedPage) : ""].filter(Boolean).join("&");
     const url = cfg.base + path + (extra ? (path.includes("?") ? "&" : "?") + extra : "");
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout);
     /* every failure carries e.kind: "offline" | "network" | "timeout" | "server" (5xx, or the API itself reports an error such as a database problem)

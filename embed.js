@@ -30,7 +30,7 @@
 
   function mount(el) {
     if (el.__gq) return; el.__gq = true;
-    var d = el.dataset, q = ["embed=1", "from=" + encodeURIComponent(location.hostname)];
+    var d = el.dataset, q = ["embed=1", "from=" + encodeURIComponent(location.hostname), "embed_page=" + encodeURIComponent(location.origin + location.pathname)];   /* the page it is on (no ?query): so the admin can see where the reader is used */
     [["surah", "surah"], ["ayah", "ayah"], ["theme", "theme"], ["accent", "accent"], ["font", "font"], ["sidebar", "sidebar"], ["player", "player"], ["login", "login"], ["lang", "lang"], ["apps", "apps"]].forEach(function (p) {
       if (d[p[0]] != null && d[p[0]] !== "") q.push(p[1] + "=" + encodeURIComponent(d[p[0]]));
     });
