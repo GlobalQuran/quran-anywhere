@@ -54,7 +54,7 @@
         { "id": "embed", "name": "Add it to any website", "sub": "Two lines of code", "icon": "code",
           "links": [ { "store": "link", "label": "Embed code", "status": "live", "url": "https://docs.globalquran.com/embed" } ] },
         { "id": "mcp", "name": "In Claude, ChatGPT and other AI", "sub": "Our MCP server gives assistants the Quran", "icon": "sparkle",
-          "links": [ { "store": "claude", "status": "live", "url": "https://docs.globalquran.com/mcp" }, { "store": "chatgpt", "status": "live", "url": "https://docs.globalquran.com/mcp" } ] }
+          "links": [ { "store": "claude", "status": "live", "url": "https://claude.ai/directory/global-quran" }, { "store": "chatgpt", "status": "live", "url": "https://docs.globalquran.com/mcp" } ] }
       ] }
   ]
 }
