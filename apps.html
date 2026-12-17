@@ -305,7 +305,7 @@ noscript ul { background: var(--paper-c); padding: 16px 32px; border-radius: 8px
     return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || !d.groups) return;
       var all = {}; d.groups.forEach(function (g) { g.apps.forEach(function (a) { all[a.id] = a; }); });
-      var STORE = { play: ["Get it on", "play"], apple: ["Download on the", "dl"], chrome: ["Add to", "chrome"], meta: ["Get it on the", "vr"], mac: ["Download on the", "dl"], msstore: ["Get it from", "windows"] };
+      var STORE = { play: ["Get it on", "play"], apple: ["Download on the", "dl"], chrome: ["Add to", "chrome"], meta: ["Get it on the", "vr"], amazon: ["Get it on the", "tv"], mac: ["Download on the", "dl"], msstore: ["Get it from", "windows"] };
       I.chrome = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.9 13.8L4.8 6.6M15.1 13.8l-4.1 7.1"/>';
       I.glasses = '<circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 13l1.5-5M20.5 13L19 8"/>';
       var one = function (id) {
@@ -321,8 +321,8 @@ noscript ul { background: var(--paper-c); padding: 16px 32px; border-radius: 8px
       var el = $("prayer-times");
       el.innerHTML = '<h2 id="h-prayer"><span class="ic"><img src="/img/icons/muslimsalat-192.png" alt="" width="34" height="34"></span>Prayer times: MuslimSalat</h2>' +
         '<p class="sub">From the same team: prayer times that match your local mosque, the adhan and the Qibla.</p>' +
-        '<div class="cols"><div>' + ["android", "chrome", "vision", "glasses"].map(one).join("") + "</div><div>" + ["ios", "wearos", "quest"].map(one).join("") +
-        '<div class="row"><span class="ic">' + svg("phone") + '</span><div class="nm"><b>Every MuslimSalat app</b><small>Also Mac, Windows, Apple Watch, WordPress, widgets and AI</small></div><div class="bt"><a class="sbtn ghost" href="' + esc(d.page || "https://muslimsalat.com/apps") + '"><span><em>muslimsalat.com/apps</em></span></a></div></div></div></div>';
+        '<div class="cols"><div>' + ["android", "chrome", "firetv", "vision", "glasses"].map(one).join("") + "</div><div>" + ["ios", "androidtv", "wearos", "quest"].map(one).join("") +
+        '<div class="row"><span class="ic">' + svg("phone") + '</span><div class="nm"><b>Every MuslimSalat app</b><small>Also Mac, Windows, Apple Watch, any TV browser, WordPress, widgets and AI</small></div><div class="bt"><a class="sbtn ghost" href="' + esc(d.page || "https://muslimsalat.com/apps") + '"><span><em>muslimsalat.com/apps</em></span></a></div></div></div></div>';
       el.hidden = false;
       var j = $("jump"); if (j) j.insertAdjacentHTML("beforeend", '<a class="pill" href="#prayer-times">Prayer times</a>');
     }).catch(function () {});
