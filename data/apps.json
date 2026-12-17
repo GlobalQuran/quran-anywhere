@@ -27,7 +27,7 @@
         { "id": "appletv", "name": "Apple TV", "sub": "tvOS 17 or later", "icon": "tv",
           "links": [ { "store": "apple", "status": "live", "url": "https://apps.apple.com/app/global-quran-tv/id6838314162" } ] },
         { "id": "androidtv", "name": "Android TV and Google TV", "sub": "Sony, Philips, TCL, Chromecast…", "icon": "tv",
-          "links": [ { "store": "play", "status": "review", "url": "https://play.google.com/store/apps/details?id=com.globalquran.tv" } ] },
+          "links": [ { "store": "play", "status": "live", "url": "https://play.google.com/store/apps/details?id=com.globalquran.tv" } ] },
         { "id": "lgtv", "name": "LG TV", "sub": "webOS, Full HD and 4K", "icon": "tv",
           "links": [ { "store": "lg", "status": "review", "url": "" } ] }
       ] },
@@ -36,7 +36,7 @@
         { "id": "applewatch", "name": "Apple Watch", "sub": "watchOS 10 or later", "icon": "watch",
           "links": [ { "store": "apple", "status": "live", "url": "https://apps.apple.com/app/global-quran-watch/id6838309842" } ] },
         { "id": "wearos", "name": "Wear OS", "sub": "Pixel Watch, Galaxy Watch…", "icon": "roundwatch",
-          "links": [ { "store": "play", "status": "review", "url": "https://play.google.com/store/apps/details?id=com.globalquran.watch" } ] }
+          "links": [ { "store": "play", "status": "live", "url": "https://play.google.com/store/apps/details?id=com.globalquran.watch" } ] }
       ] },
     { "id": "headsets", "name": "Headset", "sub": "The Quran around you, in your room or in Makkah.", "icon": "vr",
       "apps": [
@@ -54,7 +54,7 @@
         { "id": "embed", "name": "Add it to any website", "sub": "Two lines of code", "icon": "code",
           "links": [ { "store": "link", "label": "Embed code", "status": "live", "url": "https://docs.globalquran.com/embed" } ] },
         { "id": "mcp", "name": "In Claude, ChatGPT and other AI", "sub": "Our MCP server gives assistants the Quran", "icon": "sparkle",
-          "links": [ { "store": "link", "label": "Set it up", "status": "live", "url": "https://docs.globalquran.com/mcp" } ] }
+          "links": [ { "store": "claude", "status": "live", "url": "https://docs.globalquran.com/mcp" }, { "store": "chatgpt", "status": "live", "url": "https://docs.globalquran.com/mcp" } ] }
       ] }
   ]
 }

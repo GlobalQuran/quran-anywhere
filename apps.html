@@ -222,12 +222,14 @@ noscript ul { background: var(--paper-c); padding: 16px 32px; border-radius: 8px
     car: '<rect x="3" y="9" width="18" height="8" rx="3"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M6 9l2-4h8l2 4"/>',
     dl: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
     play: '<path d="M5 3.5v17l14-8.5z"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
     meta: '<path d="M3 15c0-4 2-7 4.5-7 3 0 4.5 8 7.5 8 2 0 3-1.5 3-3.5S17 8 15 8c-2.5 0-4 4-6 6.5C8 15.8 7 16 6 16c-1.8 0-3-.5-3-1z"/>'
   };
   var STORE = {   // [small line, big line, icon]
     apple: ["Download on the", "App Store", "dl"], mac: ["Download on the", "Mac App Store", "dl"], play: ["Get it on", "Google Play", "play"],
     meta: ["Get it on the", "Meta Horizon Store", "meta"], lg: ["", "LG Content Store", "tv"], msstore: ["", "Microsoft Store", "windows"],
-    wordpress: ["Install from", "WordPress.org", ""], download: ["", "Download", "dl"], link: ["", "", ""]
+    wordpress: ["Install from", "WordPress.org", ""], download: ["", "Download", "dl"], link: ["", "", ""],
+    claude: ["Add to", "Claude", "sparkle"], chatgpt: ["Add to", "ChatGPT", "chat"]
   };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var svg = function (k) { return I[k] ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + "</svg>" : ""; };
