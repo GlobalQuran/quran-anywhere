@@ -1,6 +1,8 @@
 /* GlobalQuran.com site chrome (loaded by site.js only on our own site / localhost, never in embeds; an embed whose owner turns on "Get the app" (data-apps="1") loads it for the last block only) */
 :root { --sb: 36px; }
 html.site-on body { display: flex; flex-direction: column; }
+/* the hosting function marks the page site-on before anything is drawn; until site.js has made the bar, its place is kept so the reader does not jump down */
+html.site-on body:not(:has(> .sitebar))::before { content: ""; flex: none; height: var(--sb); background: #1a2224; }
 html.site-on .app { height: auto; flex: 1 1 0; min-height: 0; }
 .sitebar { flex: none; height: var(--sb); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; background: #1a2224; color: #cdd8d6; font: 13px/1 var(--ui); border-bottom: 1px solid rgba(255,255,255,.08); position: relative; z-index: 70; }
 .sb-l, .sb-r { display: flex; align-items: center; gap: 4px; min-width: 0; }

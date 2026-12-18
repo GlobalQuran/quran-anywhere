@@ -17,6 +17,8 @@
     if (l) base = l[1];
   }
   if (base) document.write('<base href="' + base + '">');
+  /* an embed is marked before anything is drawn (app.js marks it too): what it hides, such as the background pattern, is then not downloaded */
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed");
 }());
 </script>
 <script>
@@ -35,7 +37,7 @@ window.gq = window.gq || { _quran: [], setConfig: function (c) { window.GQ_LEGAC
 <meta name="google" content="notranslate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Global Quran">
-<link rel="stylesheet" href="app.css?v=117">
+<link rel="stylesheet" href="app.css?v=118">
 <link rel="stylesheet" href="login.css?v=4">
 </head>
 <body>
@@ -94,14 +96,14 @@ window.gq = window.gq || { _quran: [], setConfig: function (c) { window.GQ_LEGAC
 
 
     <div class="reader" id="reader">
-      <img class="arabesque" src="img/arabesque.webp" alt="">
+      <div class="arabesque" aria-hidden="true"></div>
       <div class="book" id="book">
       <article class="paper" id="paper">
         <div class="frame" aria-hidden="true"><i class="mf-t"></i><i class="mf-b"></i><i class="mf-l"></i><i class="mf-r"></i><i class="mf-tl"></i><i class="mf-tr"></i><i class="mf-bl"></i><i class="mf-br"></i></div>
         <header class="phead" id="phead">
           <button class="hbtn" id="btnMenu" aria-label="Toggle menu" aria-expanded="true"><svg><use href="img/sprite.svg#i-menu"/></svg></button>
           <div class="cartwrap"><div class="cart" id="cart">
-            <img src="img/title_border@4x.webp" alt="">
+            <img src="img/title_border@3x.webp" alt="">
             <button class="cz cz-l" id="btnPrevS" aria-label="Previous surah" title="Previous surah"></button>
             <button class="cz cz-m" id="cartBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="picker" title="Choose a surah"><b class="sn" id="cartName" role="heading" aria-level="1"></b><b class="cart-saved" id="cartSaved">Saved</b></button>
             <button class="cz cz-r" id="btnNextS" aria-label="Next surah" title="Next surah"></button>
@@ -309,8 +311,8 @@ window.gq = window.gq || { _quran: [], setConfig: function (c) { window.GQ_LEGAC
 <script src="gq-api.js?v=8"></script>
 <script src="analytics.js?v=3"></script>
 <script src="offline.js?v=12"></script>
-<script src="app.js?v=118"></script>
-<script src="site.js?v=17"></script>
+<script src="app.js?v=119"></script>
+<script src="site.js?v=18"></script>
 <script src="login.js?v=8" defer></script>
 </body>
 </html>

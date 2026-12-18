@@ -80,9 +80,9 @@ html.night .brand-ar { background-image: linear-gradient(180deg, #f3de98, #c9a94
 .sfield input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--sb-ink); font-size: 14px; }
 .sfield input::placeholder { color: var(--sb-dim); }
 .surah-list, .mark-list { list-style: none; margin: 0; padding: 0; }
-.surah-list button, .mark-list button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r); background: none; color: var(--sb-ink); text-align: start; transition: background var(--t); }
-.surah-list button:hover, .mark-list button:hover { background: var(--sb-hover); }
-.surah-list button.cur { background: var(--sb-sel); box-shadow: inset 3px 0 0 var(--sb-gold); }
+.surah-list button, .surah-list a[data-s], .mark-list button { display: flex; text-decoration: none; align-items: center; gap: 11px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r); background: none; color: var(--sb-ink); text-align: start; transition: background var(--t); }
+.surah-list button:hover, .surah-list a[data-s]:hover, .mark-list button:hover { background: var(--sb-hover); }
+.surah-list .cur { background: var(--sb-sel); box-shadow: inset 3px 0 0 var(--sb-gold); }
 /* the number sits in a small ring medallion (curves only; no star shape anywhere in the design) */
 .s-no { flex: none; width: 34px; height: 34px; display: grid; place-items: center; font-size: 11.5px; font-weight: 600; color: var(--sb-gold);
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><g fill='none' stroke='%23a5842a'><circle cx='17' cy='17' r='14.5' stroke-width='1.1'/><circle cx='17' cy='17' r='12' stroke-width='.8' stroke-dasharray='1.6 2.4'/></g></svg>") center / contain no-repeat; }
@@ -119,7 +119,8 @@ html.night .brand-ar { background-image: linear-gradient(180deg, #f3de98, #c9a94
 
 /* ---------------- reader: framed paper + ribbon ---------------- */
 .reader { position: relative; flex: 1; min-height: 0; padding: 18px 20px 16px; display: flex; justify-content: center; overflow: hidden; overflow: clip; }
-.arabesque { position: absolute; left: 50%; top: -30px; width: 720px; max-width: none; transform: translateX(-50%); opacity: .5; filter: url(#fTeal); pointer-events: none; }
+/* a background, not an <img>: an embed hides it, and then its file is not downloaded at all */
+.arabesque { position: absolute; left: 50%; top: -30px; width: 720px; aspect-ratio: 1685 / 1710; background: url(img/arabesque-1080.webp) 0 0 / 100% 100% no-repeat; transform: translateX(-50%); opacity: .5; filter: url(#fTeal); pointer-events: none; }
 html.night .arabesque { opacity: .35; filter: url(#fTeal) brightness(.7); }
 .book { position: relative; width: 100%; max-width: 1180px; min-height: 0; }
 .reader { isolation: isolate; }
@@ -131,15 +132,15 @@ html.night .book::before { background: radial-gradient(ellipse at 50% 45%, rgba(
 html.night .paper::before { opacity: .18; }
 .frame { position: absolute; inset-block: 10px; inset-inline: 10px calc(10px + var(--rov)); pointer-events: none; z-index: 2; --f: calc(30px * var(--fz)); }
 .frame i { position: absolute; display: block; background-repeat: no-repeat; }
-.mf-t { left: var(--f); right: var(--f); top: 0; height: var(--f); background-image: url(img/frame_tm@4x.webp); background-size: calc(45px * var(--fz)) calc(270px * var(--fz)); background-repeat: repeat-x !important; }
-.mf-b { left: var(--f); right: var(--f); bottom: 0; height: var(--f); background-image: url(img/frame_bm@4x.webp); background-size: calc(45px * var(--fz)) calc(487px * var(--fz)); background-position: 0 100%; background-repeat: repeat-x !important; }
-.mf-l { left: 0; top: var(--f); bottom: var(--f); width: var(--f); background-image: url(img/frame_ml@4x.webp); background-size: calc(135px * var(--fz)) calc(45px * var(--fz)); background-repeat: repeat-y !important; }
-.mf-r { right: 0; top: var(--f); bottom: var(--f); width: var(--f); background-image: url(img/frame_mr@4x.webp); background-size: calc(316px * var(--fz)) calc(45px * var(--fz)); background-position: 100% 0; background-repeat: repeat-y !important; }
+.mf-t { left: var(--f); right: var(--f); top: 0; height: var(--f); background-image: url(img/frame_tm@2x.webp); background-size: calc(45px * var(--fz)) calc(270px * var(--fz)); background-repeat: repeat-x !important; }
+.mf-b { left: var(--f); right: var(--f); bottom: 0; height: var(--f); background-image: url(img/frame_bm@2x.webp); background-size: calc(45px * var(--fz)) calc(487px * var(--fz)); background-position: 0 100%; background-repeat: repeat-x !important; }
+.mf-l { left: 0; top: var(--f); bottom: var(--f); width: var(--f); background-image: url(img/frame_ml@2x.webp); background-size: calc(135px * var(--fz)) calc(45px * var(--fz)); background-repeat: repeat-y !important; }
+.mf-r { right: 0; top: var(--f); bottom: var(--f); width: var(--f); background-image: url(img/frame_mr@2x.webp); background-size: calc(316px * var(--fz)) calc(45px * var(--fz)); background-position: 100% 0; background-repeat: repeat-y !important; }
 .mf-tl, .mf-tr, .mf-bl, .mf-br { width: var(--f); height: var(--f); }
-.mf-tl { left: 0; top: 0; background-image: url(img/frame_tl@4x.webp); background-size: calc(135px * var(--fz)) calc(270px * var(--fz)); }
-.mf-tr { right: 0; top: 0; background-image: url(img/frame_tr@4x.webp); background-size: calc(316px * var(--fz)) calc(270px * var(--fz)); background-position: 100% 0; }
-.mf-bl { left: 0; bottom: 0; background-image: url(img/frame_bl@4x.webp); background-size: calc(135px * var(--fz)) calc(487px * var(--fz)); background-position: 0 100%; }
-.mf-br { right: 0; bottom: 0; background-image: url(img/frame_br@4x.webp); background-size: calc(316px * var(--fz)) calc(487px * var(--fz)); background-position: 100% 100%; }
+.mf-tl { left: 0; top: 0; background-image: url(img/frame_tl@2x.webp); background-size: calc(135px * var(--fz)) calc(270px * var(--fz)); }
+.mf-tr { right: 0; top: 0; background-image: url(img/frame_tr@2x.webp); background-size: calc(316px * var(--fz)) calc(270px * var(--fz)); background-position: 100% 0; }
+.mf-bl { left: 0; bottom: 0; background-image: url(img/frame_bl@2x.webp); background-size: calc(135px * var(--fz)) calc(487px * var(--fz)); background-position: 0 100%; }
+.mf-br { right: 0; bottom: 0; background-image: url(img/frame_br@2x.webp); background-size: calc(316px * var(--fz)) calc(487px * var(--fz)); background-position: 100% 100%; }
 html.night .frame { filter: brightness(.92); }
 
 .paper, .scroll { --inset: calc(10px + 30px * var(--fz) + var(--pad)); }
@@ -252,7 +253,7 @@ html.night .cart img { filter: brightness(.5) contrast(1.15); }
 /* surah header */
 .surah-head { text-align: center; padding: 6px 0 2px; }
 .s-info { margin: 10px 0 0; font: 500 13px/1.5 var(--ui); letter-spacing: .02em; color: var(--tr-ink); }
-.s-info b { color: var(--cite); font-weight: 700; }
+.s-info h1 { display: inline; margin: 0; font: inherit; color: var(--cite); font-weight: 700; }
 .bism { text-align: center; font: calc(var(--fs-ar) * var(--ar-k) * 1.1) / 1.9 var(--ar-font); color: var(--ink); margin: 14px 0 6px; }
 
 /* verses */
@@ -344,7 +345,7 @@ html.night .num { color: #e4ca70; }
 @media (max-width: 719px) {
   :root { --rbw: 34px; --fz: .62; --pad: 12px; --fs-ar: 30px; --fs-tr: 17px; --hh: 46px; --rh: 20px; }
   .reader { padding: 10px 8px 8px; }
-  .arabesque { width: 520px; }
+  .arabesque { width: 520px; background-image: url(img/arabesque-800.webp); }
   .book { margin-inline-end: 0; }
   .rb-track { left: 5px; right: 5px; } .rb-marks span { font-size: 8.5px; } .rb-handle b { font-size: 10px; } .rb-bm { width: 26px; height: 26px; }
   .ar { line-height: 2.15; }
@@ -903,7 +904,7 @@ html.night .stack i { background: var(--accent); }
 .od-ln { position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; background: var(--gold); transition: width .35s; } .od-ln.err { background: var(--off-err); }
 /* a status on every surah (sidebar list and the quick picker) */
 .surah-list li, .plist li { position: relative; }
-html.off-on .surah-list li > button[data-s], html.off-on .plist li > button[data-s] { padding-inline-end: 48px; }
+html.off-on .surah-list li > [data-s], html.off-on .plist li > button[data-s] { padding-inline-end: 48px; }
 .og { display: none; }
 html.off-on .surah-list li > .og, html.off-on .plist li > .og { position: absolute; inset-inline-end: 8px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sb-dim); transition: background var(--t); }
 html.off-on .plist li > .og { color: var(--tr-ink); }
@@ -1050,7 +1051,7 @@ html[dir="rtl"] .inner .s-info, html[dir="rtl"] .inner .sv-group, html[dir="rtl"
 html[dir="rtl"] .paper { background: linear-gradient(270deg, var(--paper-a), var(--paper-b) 4%, var(--paper-c) 14%); box-shadow: 0 10px 26px rgba(15,28,26,.4), inset -10px 0 18px -10px rgba(0,0,0,.28); }
 html[dir="rtl"] .side { box-shadow: -1px 0 0 var(--sb-line), -2px 0 14px rgba(0,0,0,.14); }
 html[dir="rtl"].night .side { box-shadow: -1px 0 0 var(--sb-line), -2px 0 14px rgba(0,0,0,.35); }
-html[dir="rtl"] .surah-list button.cur { box-shadow: inset -3px 0 0 var(--sb-gold); } html[dir="rtl"] .plist button.cur { box-shadow: inset -3px 0 0 var(--gold); }
+html[dir="rtl"] .surah-list .cur { box-shadow: inset -3px 0 0 var(--sb-gold); } html[dir="rtl"] .plist button.cur { box-shadow: inset -3px 0 0 var(--gold); }
 html[dir="rtl"].mt-side .mtab { border-radius: 0 9px 9px 0; box-shadow: inset 6px 0 6px -6px rgba(0,0,0,.4); } html[dir="rtl"].mt-side .mtab.on { box-shadow: inset -2px 0 0 var(--gold); }
 html[dir="rtl"] .pl-btns, html[dir="rtl"] .pl-bar { direction: ltr; }
 html[dir="rtl"] .sw::after { left: auto; right: 2px; } html[dir="rtl"] .sw.on::after, html[dir="rtl"] .sw.lock::after { transform: translateX(-16px); }

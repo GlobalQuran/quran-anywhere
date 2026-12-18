@@ -324,10 +324,10 @@
   /* ---------- render a surah ---------- */
   function renderSurah(n) {
     const m = meta(n), ay = Array.from({ length: m.c }, (_, i) => arText(n, i + 1));
-    S.s = n; S.count = m.c; S.sel = 0;
+    S.s = n; S.count = m.c; S.sel = 0; servedS = servedS || n;
     const bism = (n !== 1 && n !== 9) ? `<div class="bism${qcfOn(1) ? " qcf" : ""}" lang="ar">${bismHtml()}</div>` : "";
     inner.innerHTML = `<div class="surah-head"><div class="s-cal" aria-hidden="true"><i></i><span class="sn">${pad3(n)}</span><i></i></div>
-      <p class="s-info">${[`<b>${esc(sName(m))}</b>`, esc(sMean(m)), esc(m.t === "M" ? T("Meccan") : T("Medinan")), esc(TN(m.c, "{n} verse", "{n} verses")), esc(T("Juz {n}", { n: m.j }))].filter(Boolean).join(" · ")}</p></div>${bism}`
+      <div class="s-info">${[`<h1>${GQL.ui === "en" ? '<span class="sr">Surah </span>' : ""}${esc(sName(m))}</h1>`, esc(sMean(m)), esc(m.t === "M" ? T("Meccan") : T("Medinan")), esc(TN(m.c, "{n} verse", "{n} verses")), esc(T("Juz {n}", { n: m.j }))].filter(Boolean).join(" · ")}</div></div>${bism}`
       + ay.map((t, i) => ayahHtml(n, i + 1, t)).join(S.view === "read" ? " " : "")
       + `<div class="end">${n < 114 ? `<button data-act="nextSurah">${esc(T("Next: {name}", { name: sName(meta(n + 1)) }))} <span class="fwd">›</span></button>` : esc(T("End of the Qur'an"))}</div>`;
     inner.className = innerCls();
@@ -335,7 +335,7 @@
     $("#cartName").textContent = pad3(n); $("#cartName").setAttribute("aria-label", T("Surah {n}, {name}", { n, name: sName(m) })); $("#cartBtn").setAttribute("aria-label", T("Surah {n}, {name}. Choose another surah", { n, name: sName(m) }));
     announce([sName(m), T("Surah {n}", { n }), TN(m.c, "{n} verse", "{n} verses")].join(", "));
     $("#btnPrevS").disabled = n <= 1; $("#btnNextS").disabled = n >= 114;
-    $$("#surahList button, #pickList button").forEach(b => { b.classList.toggle("cur", +b.dataset.s === n); +b.dataset.s === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
+    $$("#surahList [data-s], #pickList button").forEach(b => { b.classList.toggle("cur", +b.dataset.s === n); +b.dataset.s === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
     setTitle();
     buildRibbon(); recalc(); fitName(); if (typeof markPlaying === "function") markPlaying(); paintReading();
   }
@@ -388,10 +388,14 @@
   function setTitle() {   // "2:255 Al-Baqarah · Global Quran": follows the reading place, or the ayah being played
     if (S.mode === "saved") return;
     const s = A.on ? A.s : S.s, n = A.on ? (A.n || 1) : (S.cur || 1), m = meta(s); if (!m) return;
+    /* globalquran.com serves each address with its own title (the home page, a surah, a verse), and that is the one search engines should keep: they read
+       the page after this script has run, and the home page was listed as "1:7 Al-Fatihah". It stays until the reader does something or another surah opens. */
+    if (SERVED && !touched && !A.on && (!servedS || servedS === s)) return;
     document.title = `${ref(s, n)} ${sName(m)} · Global Quran`;
   }
   /* "pos" is where the person left off; "posAt" is when they last changed it (reading, or listening). Sign-in and the apps use the time to tell
      which device was used last, so the page restoring its own place never counts: only a change after a touch or a key, or by a recitation. */
+  const SERVED = !EMBED && !!document.querySelector('link[rel="canonical"]'); let servedS = 0;   // the hosting function wrote this page's title and tags; servedS: the surah it opened with
   let touched = false, placeHeld = 0, placeBusy = true;   // busy: a surah is being put on the page and has not reached its verse yet
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, () => { touched = true; }, { capture: true, passive: true }));
   const reciting = () => A.on && !A.paused && !A.q;
@@ -498,7 +502,7 @@
       if (ayah > 1 && S.view === "verse" && ["start", "link"].includes(opts.via) && $("#a" + ayah, inner)) selectAyah(ayah, true);   // arriving by a link: the verse is chosen and its buttons are showing
       LZ.last = scroller.scrollTop; LZ.dir = 1; updateCurrent(); realizeWindow();
       placeBusy = false; if (!reciting()) keepPlace(S.s + ":" + (S.cur || ayah)); });
-    const cur = $("#surahList button.cur"); if (cur && !opts.noList) cur.scrollIntoView({ block: "nearest" });
+    const cur = $("#surahList .cur"); if (cur && !opts.noList) cur.scrollIntoView({ block: "nearest" });
     window.GQOff && GQOff.onSurah(n);
   }
   $("#btnPrevS").onclick = () => openSurah(S.s - 1, 1, { via: "arrows" }); $("#btnNextS").onclick = () => openSurah(S.s + 1, 1, { via: "arrows" });
@@ -938,7 +942,7 @@
   }
   if (!(EMBED && root.classList.contains("embed-side"))) app.classList.add("side-off");   // closed on every load; only the menu button opens it
   wideMq.addEventListener && wideMq.addEventListener("change", () => { app.classList.remove("menu-open"); syncMenuBtn(); });
-  function openMenu() { app.classList.add("menu-open"); syncMenuBtn(); const cur = $("#surahList button.cur"); cur && cur.scrollIntoView({ block: "center" }); }
+  function openMenu() { app.classList.add("menu-open"); syncMenuBtn(); const cur = $("#surahList .cur"); cur && cur.scrollIntoView({ block: "center" }); }
   function closeMenu() { app.classList.remove("menu-open"); syncMenuBtn(); }
   $("#btnMenu").onclick = toggleMenu; $("#scrim").onclick = closeMenu;
   $$(".side-tabs button").forEach(b => b.onclick = () => { $$(".side-tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + b.dataset.tab)); if (b.dataset.tab === "marks") drawMarks(); });
@@ -952,10 +956,14 @@
   new ResizeObserver(() => { if (sideTabs.clientWidth !== sideTabsW) { sideTabsW = sideTabs.clientWidth; fitTabs(); } }).observe(sideTabs);
   if (document.fonts) { document.fonts.ready.then(fitTabs); document.fonts.addEventListener("loadingdone", fitTabs); }
   function buildSurahList() {
-    $("#pickList").innerHTML = $("#surahList").innerHTML = S.data.surahs.map(m => `<li><button data-s="${m.n}" data-q="${esc(fold([m.n, m.en, m.me, m.ar, arName(m)].join(" ")))}"><span class="s-no">${N(m.n)}</span><span class="s-nm">${esc(sName(m))}<small>${esc([sMean(m), TN(m.c, "{n} verse", "{n} verses")].filter(Boolean).join(" · "))}</small></span><span class="s-ar sn" aria-hidden="true">${pad3(m.n)}</span></button>${window.GQOff ? GQOff.rowHtml(m.n) : ""}</li>`).join("");   // the offline status sits beside each surah (offline.js)
+    /* in the sidebar each surah is a real link where places have their own address: search engines find the surahs by following links, and people can
+       open one in a new tab. A plain click still opens it here. Elsewhere (embeds, #2:255 addresses) it stays a button. */
+    const linked = !EMBED && urlMode() === "path";
+    const rows = link => S.data.surahs.map(m => `<li><${link ? `a href="${esc(baseFolder() + GQL.prefix() + m.n + ":1")}"` : "button"} data-s="${m.n}" data-q="${esc(fold([m.n, m.en, m.me, m.ar, arName(m)].join(" ")))}"><span class="s-no">${N(m.n)}</span><span class="s-nm">${esc(sName(m))}<small>${esc([sMean(m), TN(m.c, "{n} verse", "{n} verses")].filter(Boolean).join(" · "))}</small></span><span class="s-ar sn" aria-hidden="true">${pad3(m.n)}</span></${link ? "a" : "button"}>${window.GQOff ? GQOff.rowHtml(m.n) : ""}</li>`).join("");
+    $("#pickList").innerHTML = rows(false); $("#surahList").innerHTML = rows(linked);   // the offline status sits beside each surah (offline.js)
     window.GQOff && GQOff.rows();
   }
-  $("#surahList").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) openSurah(+b.dataset.s, 1, { via: "sidebar" }); });
+  $("#surahList").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b && b.href) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); } if (b) openSurah(+b.dataset.s, 1, { via: "sidebar" }); });
   $("#surahFilter").addEventListener("input", e => {
     const q = fold(e.target.value.trim());
     $$("#surahList li").forEach(li => { li.hidden = !!q && !(li.firstChild.dataset.q || "").includes(q); });

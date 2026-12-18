@@ -122,7 +122,7 @@
 
   function siteCss() {
     if (document.getElementById("gqSiteCss")) return;
-    const l = document.createElement("link"); l.id = "gqSiteCss"; l.rel = "stylesheet"; l.href = "site.css?v=9"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.id = "gqSiteCss"; l.rel = "stylesheet"; l.href = "site.css?v=10"; document.head.appendChild(l);
   }
 
   /* ---------- get the app: the list (data/apps.json), the top bar menu's panel, the Android card, the sidebar row, the Offline panel line ----------
@@ -134,7 +134,7 @@
     const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const PAGE = local && !embedded ? new URL("apps.html", document.baseURI).href : "https://globalquran.com/apps";
     const TGT = embedded ? ' target="_blank" rel="noopener"' : "";
-    const ICON = new URL("img/icons/icon-192.png", document.baseURI).href;
+    const ICON = new URL("img/icons/icon-96.webp", document.baseURI).href;
     const STORE = { apple: "App Store", mac: "Mac App Store", play: "Google Play", meta: "Meta Horizon Store", lg: "LG Content Store", msstore: "Microsoft Store", wordpress: "WordPress.org" };
     const I = {
       phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
