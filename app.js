@@ -232,12 +232,13 @@
              `.qcf .g.p${p}{font-family:QCF2P${p}}html.tj-on .qcf .g.p${p}{font-family:QCF4P${p},QCF2P${p}}`; }
     if (css) qStyle.appendChild(document.createTextNode(css));
   }
-  const FR = new Map();   // one load per page font per mode
+  const FR = new Map(), FD = new Set();   // one load per page font per mode; FD: the ones that have finished
   function fontReady(p) {
     const key = (TJ.on ? 4 : 2) + ":" + p;
     if (!FR.has(key)) FR.set(key, (async () => {
       const r = await document.fonts.load("32px " + (TJ.on ? "QCF4P" : "QCF2P") + p).catch(() => []);
       if (!r.length && TJ.on) await document.fonts.load("32px QCF2P" + p).catch(() => {});   // colour font failed to load: mono font
+      FD.add(key);
     })());
     return FR.get(key);
   }
@@ -295,6 +296,23 @@
       if (tok !== openTok || s !== S.s || !qcfOn(s)) return;
       LZ.q.add(i); if (!LZ.flushT) LZ.flushT = setTimeout(flushUpgrades, 30);
     }));
+  }
+  /* The first opening: the lettering of the place we land on is fetched before the verses are shown, and put in before the first paint. Without it the
+     page showed plain text, then the glyphs (another height) moved the verse about 80px: on verse links that was a "poor" layout shift for search
+     engines, and the reader lost the line. A slow connection waits 1.5 s at most and then gets the plain text as before. */
+  async function landingFonts(s, n) {
+    if (!qcfOn(s) || readTr()) return;
+    const pages = [...new Set(S.qcf[s].slice(Math.max(0, n - 2), n + 6).flatMap(a => a.map(w => w[4])))].slice(0, 3);
+    useFonts(pages); await Promise.race([Promise.all(pages.map(fontReady)), new Promise(r => setTimeout(r, 1500))]);
+  }
+  function landNow(n) {
+    if (!qcfOn(S.s) || readTr()) return;
+    const els = $$(".ayah", inner), done = p => FD.has((TJ.on ? 4 : 2) + ":" + p);
+    for (let pass = 0; pass < 2; pass++) {   // the glyphs change the heights, so a second look finds what has come into view
+      const [lo, hi] = range(.3, .3);
+      for (let i = lo; i <= hi && i < els.length; i++) if ($(".ar", els[i]).dataset.r !== "1" && S.qcf[S.s][i].every(w => done(w[4]))) LZ.q.add(i);
+      flushUpgrades(); scroller.scrollTop = n > 1 ? ayahTop(n) : 0; LZ.last = scroller.scrollTop;
+    }
   }
   async function realizeWindow() {
     if (!qcfOn(S.s)) return;
@@ -461,7 +479,7 @@
   }
   function moveHandle() {
     const C = S.count || 1, frac = C > 1 ? (S.cur - 1) / (C - 1) : 0;
-    handle.style.top = (RB_PAD + frac * (track.clientHeight - 2 * RB_PAD)) + "px"; $("#rbNow").textContent = N(S.cur);
+    handle.style.transform = `translateY(${RB_PAD + frac * (track.clientHeight - 2 * RB_PAD)}px)`;   /* not "top": its long glide, together with the page moving a little, counted as a big layout shift */ $("#rbNow").textContent = N(S.cur);
     track.setAttribute("aria-valuenow", S.cur); track.setAttribute("aria-valuetext", T("Ayah {n}", { n: S.cur }));
   }
   let drag = false;
@@ -493,6 +511,7 @@
     const before = $(".ayah", inner) ? [S.s, S.cur || 1] : null;
     if (!downKind) { S.retry = () => openSurah(n, ayah, opts); S.undo = before && before[0] !== n ? () => openSurah(before[0], before[1], { flash: false }) : null; }
     const was = downN; await prepare(n); if (tok !== openTok) return;
+    if (opts.via === "start") { await landingFonts(n, ayah); if (tok !== openTok) return; }
     if (downKind && downN === was && !listsDown) upAgain();   // the error screen was for an earlier surah that could not load; this one did (saved or the connection is back), so the screen must go, not stay over a working reader
     if (!downKind) S.retry = S.undo = null;
     placeBusy = true; renderSurah(n); closeMenu(); lsAfterOpen(ayah); PROG.s = n; PROG.got = 0; PROG.at = Date.now(); if (["sidebar", "picker", "arrows", "end_button", "keyboard"].includes(opts.via) && modesOn()) putAwayModes(); stat("surah_open", { surah: n, via: opts.via || "load", view: S.view });
@@ -500,6 +519,7 @@
     requestAnimationFrame(() => { recalc();
       ayah > 1 ? jumpAyah(ayah, { smooth: false, flash: opts.flash !== false }) : (scroller.scrollTop = 0);
       if (ayah > 1 && S.view === "verse" && ["start", "link"].includes(opts.via) && $("#a" + ayah, inner)) selectAyah(ayah, true);   // arriving by a link: the verse is chosen and its buttons are showing
+      if (opts.via === "start") landNow(ayah);
       LZ.last = scroller.scrollTop; LZ.dir = 1; updateCurrent(); realizeWindow();
       placeBusy = false; if (!reciting()) keepPlace(S.s + ":" + (S.cur || ayah)); });
     const cur = $("#surahList .cur"); if (cur && !opts.noList) cur.scrollIntoView({ block: "nearest" });

@@ -306,7 +306,7 @@ html.night .num { color: #e4ca70; }
 .rb-marks { position: absolute; inset: 0; pointer-events: none; }
 .rb-marks i { position: absolute; left: 50%; width: 5px; height: 1px; margin-left: -2.5px; background: rgba(255,246,208,.42); }
 .rb-marks span { position: absolute; left: 0; right: 0; transform: translateY(-50%); text-align: center; font: 700 9.5px/1 var(--ui); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
-.rb-handle { position: absolute; left: 2px; right: 2px; height: 22px; margin-top: -11px; border-radius: 11px; background: linear-gradient(#fff7d8, #f0d98a); box-shadow: 0 1px 5px rgba(0,0,0,.45), 0 0 10px rgba(240,217,138,.45); display: grid; place-items: center; pointer-events: none; transition: top .12s linear; }
+.rb-handle { position: absolute; left: 2px; right: 2px; top: 0; height: 22px; margin-top: -11px; border-radius: 11px; background: linear-gradient(#fff7d8, #f0d98a); box-shadow: 0 1px 5px rgba(0,0,0,.45), 0 0 10px rgba(240,217,138,.45); display: grid; place-items: center; pointer-events: none; transition: transform .12s linear; }
 .rb-bm { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fbf1c4; display: grid; place-items: center; }
 .rb-bm:hover { background: rgba(255,255,255,.26); } .rb-bm svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .rb-bm[aria-pressed="true"] { background: #fff7d8; color: #5c4a14; } .rb-bm[aria-pressed="true"] svg { fill: currentColor; }
