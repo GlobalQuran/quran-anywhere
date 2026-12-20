@@ -15,12 +15,12 @@
       "apps": [
         { "id": "mac", "name": "Mac", "sub": "Apple silicon and Intel", "icon": "laptop",
           "links": [ { "store": "mac", "status": "live", "url": "https://apps.apple.com/app/global-quran-read-listen/id6837541898" } ] },
-        { "id": "windows", "name": "Windows", "sub": "Windows 10 and 11 · Intel/AMD and ARM", "icon": "windows",
-          "links": [ { "store": "download", "label": "Download .exe", "size": "245 MB", "status": "soon", "url": "" },
+        { "id": "windows", "name": "Windows", "sub": "Windows 10 and 11 · Intel/AMD and ARM · if Windows warns: More info, Run anyway", "icon": "windows",
+          "links": [ { "store": "download", "label": "Download .exe", "size": "245 MB", "status": "live", "url": "https://cdn.globalquran.com/apps/windows/GlobalQuran-Setup-1.1.0.exe" },
                      { "store": "msstore", "status": "soon", "url": "" } ] },
         { "id": "linux", "name": "Linux", "sub": "AppImage: download, allow to run, open", "icon": "linux",
-          "links": [ { "store": "download", "label": "x64", "size": "132 MB", "status": "soon", "url": "" },
-                     { "store": "download", "label": "ARM64", "size": "133 MB", "status": "soon", "url": "", "ghost": true } ] }
+          "links": [ { "store": "download", "label": "x64", "size": "123 MB", "status": "live", "url": "https://cdn.globalquran.com/apps/linux/GlobalQuran-1.1.0-x64.AppImage" },
+                     { "store": "download", "label": "ARM64", "size": "123 MB", "status": "live", "url": "https://cdn.globalquran.com/apps/linux/GlobalQuran-1.1.0-arm64.AppImage", "ghost": true } ] }
       ] },
     { "id": "tv", "name": "TV", "sub": "Listen together, with the verse large on the screen.", "icon": "tv",
       "apps": [
