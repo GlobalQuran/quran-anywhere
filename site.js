@@ -217,7 +217,7 @@
         if ((!ck.hidden || document.documentElement.classList.contains("ls-full")) && tries < 20) { setTimeout(() => show(tries + 1), 15000); return; }
         const c = document.createElement("div"); c.className = "appchip"; c.setAttribute("role", "region"); c.setAttribute("aria-label", t("Global Quran app"));
         c.innerHTML = `<img src="${E(ICON)}" alt="" width="40" height="40"><span><b>Global Quran</b><small>${E(t("Offline, widgets, Android Auto"))}</small></span><a class="ac-go" href="${E(l.url)}" target="_blank" rel="noopener" data-gqapp="chip" data-app="android">${E(t("Get it"))}</a><button type="button" class="ac-x" aria-label="${E(t("Not now"))}">×</button>`;
-        host.appendChild(c); put({ n: (st.n || 0) + 1 });
+        host.appendChild(c); if (window.gqLayoutVars) window.gqLayoutVars(c); put({ n: (st.n || 0) + 1 });
         const bye = never => { c.remove(); if (never) put({ n: (st.n || 0) + 1, x: 1 }); };
         c.querySelector(".ac-x").onclick = () => bye(true);
         c.querySelector(".ac-go").addEventListener("click", () => bye(true));

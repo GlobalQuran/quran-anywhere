@@ -6,6 +6,10 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const root = document.documentElement, app = $("#app"), scroller = $("#scroll"), inner = $("#inner");
+  /* --sh and --foot go onto the elements that use them, never <html> (see app.css @property --sh); gqLayoutVars for any added later (.appchip) */
+  const LV_USERS = ".scroll, .svscroll, .fade, .tj-key, .pop, .cookie, .lstage, .modes, .offdock, .appchip", LV = {};
+  function setLayoutVar(k, v) { LV[k] = v; $$(LV_USERS).forEach(e => e.style.setProperty(k, v)); }   // not on <html>: any change of its style restyles the whole page (33 ms on a computer)
+  window.gqLayoutVars = el => { for (const k in LV) el.style.setProperty(k, LV[k]); };
   /* words and numbers in the reader's language (i18n.js) */
   const T = GQL.t, TN = GQL.tn, N = GQL.num;
   /* a surah's name: written in Arabic where the menus use Arabic letters, else its usual Latin spelling; the English meaning only on English menus */
@@ -782,7 +786,7 @@
   function idleLabel() { $("#listenT").textContent = S.mode === "saved" ? T("Play saved ayahs") : T("Play from ayah {n}", { n: S.sel || S.cur || 1 }); }
   let plHide = false;   // Listen view: the bottom player is tucked away (audio keeps playing); tap the voice label on the stage to bring it back
   function showPlayer(v) { plBox.hidden = !v || (plHide && S.view === "listen"); if (!v) closePops(); syncFoot(); idleLabel(); }
-  new ResizeObserver(() => root.style.setProperty("--foot", ($("#foot").offsetHeight + 10) + "px")).observe($("#foot"));
+  new ResizeObserver(() => setLayoutVar("--foot", ($("#foot").offsetHeight + 10) + "px")).observe($("#foot"));
   function setPlayIcon() { dispatchEvent(new CustomEvent("gq:audio")); lsState(); $("#plPlay use").setAttribute("href", "img/sprite.svg#" + (A.on && !A.paused ? "i-pause" : "i-play")); $("#plPlay").setAttribute("aria-label", A.on && !A.paused ? T("Pause") : T("Play")); }
   function playingEl() { if (!A.on || A.n == null) return null; if (A.n === 0) return (!A.q && A.s === S.s) ? $(".bism", inner) : null; return A.q ? $(`#svinner .ayah[data-s="${A.s}"][data-n="${A.n}"]`) : (A.s === S.s ? $("#a" + A.n, inner) : null); }
   function markPlaying() { setTitle(); $$(".ayah.playing, .bism.playing").forEach(e => e.classList.remove("playing")); const el = playingEl(); if (el) el.classList.add("playing"); root.classList.toggle("playing-on", !!el); paintReading(); }
@@ -960,7 +964,9 @@
     if (drawerMode()) menuOpen() ? closeMenu() : openMenu();
     else { app.classList.toggle("side-off"); syncMenuBtn(); }   // opening it is not remembered: the next visit starts closed again
   }
-  if (!(EMBED && root.classList.contains("embed-side"))) app.classList.add("side-off");   // closed on every load; only the menu button opens it
+  /* closed on every load; only the menu button opens it. The page is written closed (index.html), because closing it here, after the first
+     paint, slid the whole reading area 300px on every desktop visit (Search Console: desktop CLS 0.83, Dec 2026). ?sidebar=1 embeds open it. */
+  if (EMBED && root.classList.contains("embed-side")) app.classList.remove("side-off"); else app.classList.add("side-off");
   wideMq.addEventListener && wideMq.addEventListener("change", () => { app.classList.remove("menu-open"); syncMenuBtn(); });
   function openMenu() { app.classList.add("menu-open"); syncMenuBtn(); const cur = $("#surahList .cur"); cur && cur.scrollIntoView({ block: "center" }); }
   function closeMenu() { app.classList.remove("menu-open"); syncMenuBtn(); }
@@ -1024,7 +1030,7 @@
   }
   const sub = $("#tools");
   function showTools(v) { sub.hidden = !v; $("#btnTools").setAttribute("aria-expanded", !!v); if (v) closePops(); }
-  new ResizeObserver(() => root.style.setProperty("--sh", sub.hidden ? "0px" : sub.offsetHeight + "px")).observe(sub);
+  new ResizeObserver(() => setLayoutVar("--sh", sub.hidden ? "0px" : sub.offsetHeight + "px")).observe(sub);
   $("#btnTools").onclick = () => showTools(sub.hidden); $("#btnToolsX").onclick = () => showTools(false);
   $("#cartBtn").onclick = () => togglePop("picker"); $("#plVoices").onclick = () => togglePop("voices");
   addEventListener("pointerdown", e => { if (!e.target.closest(".pop, #cartBtn, #trChip, #plVoices, #btnOff, #btnLang, .lang-tab, #optLangBtn")) closePops(); });

@@ -19,6 +19,7 @@
   if (base) document.write('<base href="' + base + '">');
   /* an embed is marked before anything is drawn (app.js marks it too): what it hides, such as the background pattern, is then not downloaded */
   if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed");
+  if (/[?&]embed=1(&|$)/.test(location.search) && /[?&]sidebar=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed-side");
 }());
 </script>
 <script>
@@ -37,7 +38,7 @@ window.gq = window.gq || { _quran: [], setConfig: function (c) { window.GQ_LEGAC
 <meta name="google" content="notranslate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Global Quran">
-<link rel="stylesheet" href="app.css?v=119">
+<link rel="stylesheet" href="app.css?v=120">
 <link rel="stylesheet" href="login.css?v=4">
 </head>
 <body>
@@ -45,7 +46,7 @@ window.gq = window.gq || { _quran: [], setConfig: function (c) { window.GQ_LEGAC
 <div class="sr" id="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fTeal" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".1854 .3639 .0707 0 0  .2213 .4344 .0844 0 0  .2213 .4344 .0844 0 0  0 0 0 1 0"/></filter></svg>
 
-<div class="app" id="app">
+<div class="app side-off" id="app">
 
   <!-- ============ left sidebar: surahs, bookmarks, settings ============ -->
   <aside class="side" id="side" aria-label="Menu">
@@ -311,8 +312,8 @@ window.gq = window.gq || { _quran: [], setConfig: function (c) { window.GQ_LEGAC
 <script src="gq-api.js?v=8"></script>
 <script src="analytics.js?v=3"></script>
 <script src="offline.js?v=12"></script>
-<script src="app.js?v=120"></script>
-<script src="site.js?v=18"></script>
+<script src="app.js?v=121"></script>
+<script src="site.js?v=19"></script>
 <script src="login.js?v=8" defer></script>
 </body>
 </html>

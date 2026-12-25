@@ -6,6 +6,13 @@
 @font-face { font-family: "SurahNames"; src: url(fonts/sura_names.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: "Fontin"; font-weight: 700; src: url(fonts/Fontin-Bold.ttf); }
 
+/* The options bar's and the foot's heights (--sh, --foot) do not inherit: app.js writes them straight onto the elements that use
+   them (setLayoutVar, LV_USERS). Set on <html> and inherited, each change restyled all ~12,000 elements of a long surah, about
+   200 ms on a slow phone per tap on Listen or Reading options (Search Console INP, Dec 2026). Passing them down with "inherit"
+   was measured too and costs the same. A new rule that uses either must be on an element in LV_USERS. */
+@property --sh { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --foot { syntax: "<length>"; inherits: false; initial-value: 90px; }
+
 :root {
   --hh: 54px; --rh: 22px; --sh: 0px; --foot: 90px;
   --gold: #a58a3a; --gold-fill: #866e1f; --accent: #d5b75b; --cite: #8a7027;
