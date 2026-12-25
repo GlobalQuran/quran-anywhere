@@ -20,6 +20,9 @@
   /* an embed is marked before anything is drawn (app.js marks it too): what it hides, such as the background pattern, is then not downloaded */
   if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed");
   if (/[?&]embed=1(&|$)/.test(location.search) && /[?&]sidebar=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed-side");
+  /* the background pattern is what search engines time as the page's main picture (LCP), but the stylesheet names it, so the browser found it
+     late: asked for here, at high priority, in the size app.css shows (720px wide or narrower). Never in an embed, which hides it. */
+  if (!/[?&]embed=1(&|$)/.test(location.search)) { var pl = document.createElement("link"); pl.rel = "preload"; pl.as = "image"; pl.fetchPriority = "high"; pl.href = matchMedia("(max-width: 719px)").matches ? "img/arabesque-800.webp" : "img/arabesque-1080.webp"; document.head.appendChild(pl); }
 }());
 </script>
 <script>
