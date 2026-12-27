@@ -412,12 +412,16 @@
     const s = A.on ? A.s : S.s, n = A.on ? (A.n || 1) : (S.cur || 1), m = meta(s); if (!m) return;
     /* globalquran.com serves each address with its own title (the home page, a surah, a verse), and that is the one search engines should keep: they read
        the page after this script has run, and the home page was listed as "1:7 Al-Fatihah". It stays until the reader does something or another surah opens. */
-    if (SERVED && !touched && !A.on && (!servedS || servedS === s)) return;
+    if (servedHold(s)) return;
     document.title = `${ref(s, n)} ${sName(m)} · Global Quran`;
   }
   /* "pos" is where the person left off; "posAt" is when they last changed it (reading, or listening). Sign-in and the apps use the time to tell
      which device was used last, so the page restoring its own place never counts: only a change after a touch or a key, or by a recitation. */
   const SERVED = !EMBED && !!document.querySelector('link[rel="canonical"]'); let servedS = 0;   // the hosting function wrote this page's title and tags; servedS: the surah it opened with
+  /* Search engines read a served page after this script has run, in a window as tall as the whole surah, so it is scrolled to its end: writing the place
+     then moved every verse address of a surah to its last verse (/20:124 became /20:135), which Google counted as a redirect and a copy (Dec 2026).
+     So the served title and address stay until the person touches the page, a recitation starts or another surah opens. */
+  const servedHold = s => SERVED && !touched && !A.on && (!servedS || servedS === s);
   let touched = false, placeHeld = 0, placeBusy = true;   // busy: a surah is being put on the page and has not reached its verse yet
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, () => { touched = true; }, { capture: true, passive: true }));
   const reciting = () => A.on && !A.paused && !A.q;
@@ -432,7 +436,7 @@
     $$(".ayah.cur").forEach(e => e.classList.remove("cur")); const el = $("#a" + n, inner); if (el) el.classList.add("cur");
     const m = meta(S.s);
     moveHandle(); if (typeof idleLabel === "function") idleLabel(); if (lsVis() && !A.on && Date.now() - LS.openAt > 1500) lsIdle(n);
-    writeAddress(S.s, n);
+    if (!servedHold(S.s)) writeAddress(S.s, n);
     if (!placeBusy && !reciting()) keepPlace(S.s + ":" + n);   // while a recitation runs, the place is the verse being recited (playAyah), not where the page happens to be scrolled
     if (EMBED) parent.postMessage({ source: "globalquran", type: "ayah", surah: S.s, ayah: n }, "*");
   }
