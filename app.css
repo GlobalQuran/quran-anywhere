@@ -1122,7 +1122,7 @@ html.pg-on .surah-list .s-no, html.pg-on .plist .s-no { width: 40px; height: 40p
 .pg-head[data-in="side"] .os-chips { gap: 6px; padding-inline-end: 14px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); } html[dir="rtl"] .pg-head[data-in="side"] .os-chips { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent); } .pg-head[data-in="side"] .os-chip { padding: 0 11px; }   /* the row slides: the last chip fades, so it shows there is more */
 .pg-row .os-chip { flex: none; min-height: 32px; padding: 0 13px; border-radius: 16px; background: var(--pg-soft); font-weight: 600; } .pg-row .os-chip[aria-pressed="true"] { background: var(--pg); color: var(--pg-on); }
 .pg-cl { flex: none; width: 38px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 16px; background: var(--pg-soft); color: var(--sb-gold); } .pg-cl svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-html:not(.off-on) .pg-off { display: none; }
+html:not(.off-on) .pg-off, html:not(.off-on) .og { display: none; }
 .pg-none { margin: 14px 8px; font: 13px/1.5 var(--ui); color: var(--sb-dim); }
 /* the card */
 .pg-over { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15,22,23,.42); overscroll-behavior: contain; }
