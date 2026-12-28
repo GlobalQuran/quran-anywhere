@@ -920,7 +920,7 @@ html.off-on .og svg:not(.rg) { width: 19px; height: 19px; }
 html.off-on li > .og.og-ready, html.off-on li > .og.og-ready:hover { background: var(--gold-fill); color: #fff; } .og.og-ready svg { width: 17px; height: 17px; stroke-width: 2.4; }
 html.off-on li > .og.og-tick { box-shadow: inset 0 0 0 2px var(--gold-fill); color: var(--gold-fill); } .og.og-tick svg { width: 17px; height: 17px; stroke-width: 2.6; }
 .og .rg { position: absolute; inset: 1px; width: 30px; height: 30px; } .og b { position: relative; font: 700 8.5px var(--ui); color: var(--sb-gold); } .plist .og b { color: var(--cite); } .og .rg ~ svg { position: absolute; width: 11px; height: 11px; color: var(--sb-gold); }
-.surah-list.f-ready li:not(.is-ready) { display: none; } .surah-list.f-none li.is-ready { display: none; } .surah-list li.og-ticked { background: var(--sb-sel); border-radius: var(--r); }
+.f-ready li:not(.is-ready) { display: none; } .surah-list li.og-ticked { background: var(--sb-sel); border-radius: var(--r); }
 .off-strip { display: none; margin: 0 0 8px; } html.off-on .off-strip { display: block; }
 .os-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 14px; background: var(--sb-field); color: var(--sb-ink); } .os-row > svg { width: 20px; height: 20px; color: var(--sb-gold); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .os-t { flex: 1; min-width: 0; line-height: 1.25; } .os-t b { display: block; font-size: 13px; } .os-t small { font-size: 12px; color: var(--sb-dim); }
@@ -1102,6 +1102,53 @@ html[dir="rtl"] .pgrp, html[dir="rtl"] #plSpeedSeg, html[dir="rtl"] #optSpeed { 
 html[dir="rtl"] h6 > .nat { margin: 0 8px 0 0; } html[dir="rtl"] .lis-t .t small .vl .nat { display: inline-block; } html[dir="rtl"] .vo .nat { margin: 1px 0 0; text-align: right; }
 html[dir="rtl"] #shareMenu blockquote { border-left: 0; border-right: 3px solid var(--gold); }
 html:is(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(bn), :lang(ta), :lang(ml), :lang(th), :lang(zh), :lang(ja), :lang(ko)) :is(.tj-strip .g, .tr-chip, .sv-group span) { font-style: normal; }   /* these scripts have no italics: slanting them only hurts */
+
+/* ---------------- progress (ring.js): the ring around a surah's number, the lists' summary and chips, a surah's card, the end of a surah, Settings ---------------- */
+:root { --pg: #866e1f; --pg-ink: #78590f; --pg-tr: rgba(134,110,31,.24); --pg-on: #fff; --pg-badge: #2b3434; --pg-badge-ink: #fff; --pg-bad: #a02c1c; --pg-soft: rgba(40,50,50,.075); }
+html.night { --pg: #dfc366; --pg-ink: #dfc366; --pg-tr: rgba(223,195,102,.26); --pg-on: #1f2a2b; --pg-badge: #e5ecea; --pg-badge-ink: #1f2a2b; --pg-bad: #f0a090; --pg-soft: rgba(255,255,255,.08); }
+html.pg-on .surah-list .s-no, html.pg-on .plist .s-no { width: 40px; height: 40px; font-size: 12px; }
+.s-no.pg { position: relative; isolation: isolate; background: none; color: var(--pg-ink); } .s-no.pg b { grid-area: 1 / 1; font-weight: 700; } .s-no.pg.full { color: var(--pg-on); }
+.pg-r { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; } .pg-r circle { fill: none; stroke-width: 3; } .pg-r .t { stroke: var(--pg-tr); } .pg-r .a { stroke: var(--pg); stroke-linecap: round; transition: stroke-dasharray .5s var(--ease); } .pg-r .d { fill: var(--pg); }
+.s-no.pg b, .pg-big b { position: relative; z-index: 1; }
+.pg-x { position: absolute; z-index: 2; inset-inline-end: -5px; bottom: -4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; display: grid; place-items: center; background: var(--pg-badge); color: var(--pg-badge-ink); font: 700 10px/1 var(--ui); }
+.s-nm small.pg-s { color: var(--pg-ink); font-weight: 600; }
+.surah-list li > .pg-b, .plist li > .pg-b { position: absolute; inset-inline-start: 6px; top: 50%; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 0; border-radius: 50%; background: none; } .pg-b[hidden] { display: none !important; }
+.surah-list li > .pg-b:hover, .plist li > .pg-b:hover { background: none; box-shadow: 0 0 0 2px var(--pg-tr); }
+.f-go li:not(.pg-go), .f-fin li:not(.pg-fin) { display: none; }
+.pg-head { flex: none; margin: 0 0 8px; }
+.pg-sum { padding: 11px 13px 12px; border-radius: 12px; background: var(--pg-soft); font: 12.5px/1.3 var(--ui); } .pg-sum > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-bottom: 9px; } .pg-sum b { font-size: 13.5px; color: var(--sb-ink); } .pg-sum span { color: var(--sb-dim); }
+.pg-bar { height: 6px; border-radius: 3px; background: var(--pg-tr); overflow: hidden; } .pg-bar i { display: block; height: 100%; min-width: 0; border-radius: 3px; background: var(--pg); }
+.pg-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; } .pg-row .os-chips { flex: 1; min-width: 0; flex-wrap: nowrap; margin: 0; overflow-x: auto; scrollbar-width: none; border-radius: 16px; } .pg-row .os-chips::-webkit-scrollbar { display: none; }
+.pg-head[data-in="side"] .os-chips { gap: 6px; padding-inline-end: 14px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); } html[dir="rtl"] .pg-head[data-in="side"] .os-chips { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent); } .pg-head[data-in="side"] .os-chip { padding: 0 11px; }   /* the row slides: the last chip fades, so it shows there is more */
+.pg-row .os-chip { flex: none; min-height: 32px; padding: 0 13px; border-radius: 16px; background: var(--pg-soft); font-weight: 600; } .pg-row .os-chip[aria-pressed="true"] { background: var(--pg); color: var(--pg-on); }
+.pg-cl { flex: none; width: 38px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 16px; background: var(--pg-soft); color: var(--sb-gold); } .pg-cl svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html:not(.off-on) .pg-off { display: none; }
+.pg-none { margin: 14px 8px; font: 13px/1.5 var(--ui); color: var(--sb-dim); }
+/* the card */
+.pg-over { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15,22,23,.42); overscroll-behavior: contain; }
+.pg-card { width: min(420px, 100%); max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; border-radius: 18px; background: var(--paper-c); color: var(--ink); font: 14px/1.4 var(--ui); box-shadow: 0 18px 50px rgba(0,0,0,.35); outline: 0; animation: pop-in .18s var(--ease); }
+.pg-card h2 { margin: 0; font: 700 20px/1.25 var(--ui); color: var(--ink); } .pg-card p { margin: 0; color: var(--tr-ink); font-size: 14.5px; line-height: 1.45; }
+.pg-t { display: flex; align-items: center; gap: 10px; } .pg-t > div { flex: 1; min-width: 0; } .pg-t b { display: block; font-size: 19px; line-height: 1.25; } .pg-t small, .pg-now small { font-size: 13.5px; color: var(--tr-ink); } .pg-t .sn { font-size: 38px; line-height: 1; }
+.pg-close { flex: none; width: 40px; height: 40px; margin-inline-end: -10px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tr-ink); font: 26px/1 var(--ui); } .pg-close:hover { background: var(--ctl-hover); }
+.pg-now { display: flex; align-items: center; gap: 16px; } .pg-now > div { min-width: 0; } .pg-now div > b { display: block; font-size: 17px; }
+.pg-big { position: relative; flex: none; width: 78px; height: 78px; display: grid; place-items: center; color: var(--pg-ink); } .pg-big b { font: 700 19px/1 var(--ui); } .pg-big.full { color: var(--pg-on); } .pg-big.full b { font-size: 24px; } .pg-big .pg-x { min-width: 28px; height: 28px; border-radius: 14px; font-size: 15px; inset-inline-end: -8px; }
+.pg-map { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px; } .pg-map button { height: 21px; padding: 0; border: 0; border-radius: 3px; background: linear-gradient(to right, var(--pg) var(--f), var(--pg-tr) var(--f)); } html[dir="rtl"] .pg-map button { background: linear-gradient(to left, var(--pg) var(--f), var(--pg-tr) var(--f)); } .pg-map button:hover { box-shadow: 0 0 0 2px var(--pg); }
+.pg-card .pg-hint { font-size: 12.5px; } .pg-hint.mid { text-align: center; }
+.pg-go-b, .end .pg-go-b { min-height: 50px; height: auto; padding: 8px 20px; border: 0; border-radius: 25px; background: var(--pg); color: var(--pg-on); font: 700 16px/1.25 var(--ui); box-shadow: none; } .pg-go-b:hover { filter: brightness(1.07); } .pg-go-b.bad { background: #9c2f1d; color: #fff; }
+.pg-two { display: flex; flex-wrap: wrap; gap: 8px; } .pg-two button { flex: 1 1 140px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 22px; background: var(--pg-soft); color: var(--ink); font: 600 14px/1.2 var(--ui); } .pg-two button:hover { filter: brightness(.96); } .bad { color: var(--pg-bad); } .pg-two button.bad { color: var(--pg-bad); }
+@media (max-width: 599px) { .pg-over { align-items: flex-end; padding: 0; } .pg-card { width: 100%; max-height: calc(100% - 40px); padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px)); border-radius: 22px 22px 0 0; animation-name: pg-up; } }
+@keyframes pg-up { from { transform: translateY(40px); opacity: 0; } }
+/* a surah finished just now: this stands in place of the "Next" button under its last verse */
+.end.pg-end { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 34px 16px 26px; font: 15px/1.4 var(--ui); color: var(--tr-ink); } .pg-end .pg-big { width: 116px; height: 116px; margin-bottom: 8px; animation: pg-pop .5s var(--ease); } .pg-end .pg-big b { font-size: 36px; }
+@keyframes pg-pop { from { transform: scale(.7); opacity: 0; } }
+.pg-end > .sn { font-size: 50px; line-height: 1; color: var(--cite); } .pg-end h2 { margin: 0; font: 700 24px/1.25 var(--ui); color: var(--ink); } .pg-end p { margin: 0; } .pg-end small { font-size: 13.5px; } .pg-end > .pg-bar { width: min(210px, 70%); }
+.pg-end .pg-go-b { width: min(360px, 100%); margin-top: 8px; } .pg-in { width: min(360px, 100%); box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: var(--pg-soft); color: var(--ink); font-size: 14px; } .end .pg-in button { margin-top: 10px; height: 40px; background: var(--paper-c); color: var(--pg-ink); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+/* Settings */
+.pg-set { margin: 0 0 14px; border-radius: 12px; background: var(--sb-field); overflow: hidden; } .pg-set > * { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 11px 14px; border: 0; background: none; color: var(--sb-ink); font: 13px/1.35 var(--ui); text-align: start; } .pg-set > * + * { border-top: 1px solid var(--sb-line); } .pg-set > button { display: block; } .pg-set > button:hover { background: var(--sb-hover); }
+.pg-set b { display: block; font-size: 14px; } .pg-set small { display: block; font-size: 12px; color: var(--sb-dim); } .pg-set b.bad { color: var(--pg-bad); } html[dir="rtl"] .pg-set .sw.on::after { transform: translateX(-16px); } html[dir="rtl"] .pg-set .sw::after { left: auto; right: 2px; }
+.toast button { margin-inline-start: 14px; padding: 4px 2px; border: 0; background: none; color: #dfc366; font: 700 14px var(--ui); }
+@media (prefers-reduced-motion: reduce) { .pg-card, .pg-end .pg-big { animation: none; } .pg-r .a { transition: none; } }
+@media (forced-colors: active) { .pg-r .t { stroke: GrayText; } .pg-r .a { stroke: Highlight; } .pg-r .d { fill: Highlight; } .pg-map button { forced-color-adjust: none; } .os-chip[aria-pressed="true"] { outline: 2px solid Highlight; } }
 
 /* iPhone zooms the page when a text field with letters under 16px gets the keyboard, and stays zoomed after it closes (right edge cut off). Only iOS (-webkit-touch-callout) on a phone screen
    (the device width stays the upright width when the phone is turned): iPad, Android and desktop keep their sizes. !important so that no field's own size (site.css, `font:` shorthands) brings it back.

@@ -199,6 +199,8 @@ index.html   page shell and every dialog
 app.css      all styling (day and night)
 app.js       the reader
 gq-api.js    API client (caching, errors)
+progress.js  the rules of the progress rings, shared by all the apps
+ring.js      the rings, a surah's card and what counts as read
 i18n.js      languages: which one, menu words, native digits
 lang/        language list and menu words
 embed.js     the two-line embed

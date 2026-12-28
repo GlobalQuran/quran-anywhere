@@ -24,6 +24,7 @@
   const qs = new URLSearchParams(location.search);
   if (window.GQ_QS) new URLSearchParams(window.GQ_QS).forEach((v, k) => { if (!qs.has(k)) qs.append(k, v); });   // parameters handed over by a server-side wrapper (the old PHP "upload-auto" proxy)
   const EMBED = qs.get("embed") === "1";
+  const RING = EMBED ? null : window.GQRing || null;   // the progress rings (ring.js); an embed has none
   const mem = {};
   /* The browser's (phone's) first language, when the reader cannot give all of it: told once per device and language, so the next one to add can be chosen.
      A count only, with no account or identifier (privacy page). Only our website, the embeds it serves and our apps: never another copy of the reader, and
@@ -352,7 +353,7 @@
       <div class="s-info">${[`<h1>${GQL.ui === "en" ? '<span class="sr">Surah </span>' : ""}${esc(sName(m))}</h1>`, esc(sMean(m)), esc(m.t === "M" ? T("Meccan") : T("Medinan")), esc(TN(m.c, "{n} verse", "{n} verses")), esc(T("Juz {n}", { n: m.j }))].filter(Boolean).join(" · ")}</div></div>${bism}`
       + ay.map((t, i) => ayahHtml(n, i + 1, t)).join(S.view === "read" ? " " : "")
       + `<div class="end">${n < 114 ? `<button data-act="nextSurah">${esc(T("Next: {name}", { name: sName(meta(n + 1)) }))} <span class="fwd">›</span></button>` : esc(T("End of the Qur'an"))}</div>`;
-    inner.className = innerCls();
+    inner.className = innerCls(); RING && RING.onRender(n);
     fillTranslations(); fillTlit(); markBookmarks();
     $("#cartName").textContent = pad3(n); $("#cartName").setAttribute("aria-label", T("Surah {n}, {name}", { n, name: sName(m) })); $("#cartBtn").setAttribute("aria-label", T("Surah {n}, {name}. Choose another surah", { n, name: sName(m) }));
     announce([sName(m), T("Surah {n}", { n }), TN(m.c, "{n} verse", "{n} verses")].join(", "));
@@ -522,7 +523,7 @@
     if (opts.via === "start") { await landingFonts(n, ayah); if (tok !== openTok) return; }
     if (downKind && downN === was && !listsDown) upAgain();   // the error screen was for an earlier surah that could not load; this one did (saved or the connection is back), so the screen must go, not stay over a working reader
     if (!downKind) S.retry = S.undo = null;
-    placeBusy = true; renderSurah(n); closeMenu(); lsAfterOpen(ayah); PROG.s = n; PROG.got = 0; PROG.at = Date.now(); if (["sidebar", "picker", "arrows", "end_button", "keyboard"].includes(opts.via) && modesOn()) putAwayModes(); stat("surah_open", { surah: n, via: opts.via || "load", view: S.view });
+    placeBusy = true; RING && RING.onOpen(n); renderSurah(n); closeMenu(); lsAfterOpen(ayah); PROG.s = n; PROG.got = 0; PROG.at = Date.now(); if (["sidebar", "picker", "arrows", "end_button", "keyboard"].includes(opts.via) && modesOn()) putAwayModes(); stat("surah_open", { surah: n, via: opts.via || "load", view: S.view });
     S.cur = 0; S.curS = 0;
     requestAnimationFrame(() => { recalc();
       ayah > 1 ? jumpAyah(ayah, { smooth: false, flash: opts.flash !== false }) : (scroller.scrollTop = 0);
@@ -715,7 +716,11 @@
   addEventListener("online", () => { if (downKind === "offline") $("#oopsRetry").click(); });
   if (qs.get("oops")) addEventListener("load", () => down({ kind: qs.get("oops"), status: { server: 503, rate: 429, key: 403 }[qs.get("oops")] }));
 
-  function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, 1600); }
+  function toast(msg, o = {}) {   // o: { t, f } a button (Undo) and what it does, ms how long it stays
+    toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT);
+    if (o.t) { const b = document.createElement("button"); b.type = "button"; b.textContent = o.t; b.onclick = () => { toastEl.hidden = true; o.f(); }; toastEl.append(b); }
+    toastT = setTimeout(() => { toastEl.hidden = true; }, o.ms || (o.t ? 8000 : 1600));
+  }
 
   /* ---------- audio ---------- */
   /* Each ayah plays up to two voices in turn: the Quran reciter (optional), then a translation reciter (optional, "auto" follows the
@@ -873,7 +878,7 @@
     if (A.q) { const i = clamp(A.qi + d, 0, A.q.length - 1), [s, n] = A.q[i]; return playAyah(n, s, A.q, i); }
     playAyah(clamp(A.n + d, 1, meta(A.s).c), A.s);   // from the Bismillah, "next" goes to ayah 1
   }
-  audio.addEventListener("ended", stageDone);
+  audio.addEventListener("ended", () => { if (A.on && RING) RING.heard(A.s, A.n, A.st[A.stage]); stageDone(); });   // only a recording that really played to its end (never the silent preview)
   audio.addEventListener("error", () => {
     if (!A.on || !audio.getAttribute("src")) return;
     const vs = audioVariants(stageId(A.st[A.stage]));
@@ -972,7 +977,7 @@
      paint, slid the whole reading area 300px on every desktop visit (Search Console: desktop CLS 0.83, Dec 2026). ?sidebar=1 embeds open it. */
   if (EMBED && root.classList.contains("embed-side")) app.classList.remove("side-off"); else app.classList.add("side-off");
   wideMq.addEventListener && wideMq.addEventListener("change", () => { app.classList.remove("menu-open"); syncMenuBtn(); });
-  function openMenu() { app.classList.add("menu-open"); syncMenuBtn(); const cur = $("#surahList .cur"); cur && cur.scrollIntoView({ block: "center" }); }
+  function openMenu() { app.classList.add("menu-open"); syncMenuBtn(); const cur = $("#surahList .cur"), box = $("#tab-surahs"); if (!cur) return; box.scrollTop = 0; if (cur.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom - 8) cur.scrollIntoView({ block: "center" }); }   // search and progress stay in view when the open surah is near the top
   function closeMenu() { app.classList.remove("menu-open"); syncMenuBtn(); }
   $("#btnMenu").onclick = toggleMenu; $("#scrim").onclick = closeMenu;
   $$(".side-tabs button").forEach(b => b.onclick = () => { $$(".side-tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + b.dataset.tab)); if (b.dataset.tab === "marks") drawMarks(); });
@@ -989,9 +994,9 @@
     /* in the sidebar each surah is a real link where places have their own address: search engines find the surahs by following links, and people can
        open one in a new tab. A plain click still opens it here. Elsewhere (embeds, #2:255 addresses) it stays a button. */
     const linked = !EMBED && urlMode() === "path";
-    const rows = link => S.data.surahs.map(m => `<li><${link ? `a href="${esc(baseFolder() + GQL.prefix() + m.n + ":1")}"` : "button"} data-s="${m.n}" data-q="${esc(fold([m.n, m.en, m.me, m.ar, arName(m)].join(" ")))}"><span class="s-no">${N(m.n)}</span><span class="s-nm">${esc(sName(m))}<small>${esc([sMean(m), TN(m.c, "{n} verse", "{n} verses")].filter(Boolean).join(" · "))}</small></span><span class="s-ar sn" aria-hidden="true">${pad3(m.n)}</span></${link ? "a" : "button"}>${window.GQOff ? GQOff.rowHtml(m.n) : ""}</li>`).join("");
+    const rows = link => S.data.surahs.map(m => `<li><${link ? `a href="${esc(baseFolder() + GQL.prefix() + m.n + ":1")}"` : "button"} data-s="${m.n}" data-q="${esc(fold([m.n, m.en, m.me, m.ar, arName(m)].join(" ")))}"><span class="s-no">${N(m.n)}</span><span class="s-nm">${esc(sName(m))}<small>${esc([sMean(m), TN(m.c, "{n} verse", "{n} verses")].filter(Boolean).join(" · "))}</small></span><span class="s-ar sn" aria-hidden="true">${pad3(m.n)}</span></${link ? "a" : "button"}>${RING ? RING.rowHtml(m.n) : ""}${window.GQOff ? GQOff.rowHtml(m.n) : ""}</li>`).join("");
     $("#pickList").innerHTML = rows(false); $("#surahList").innerHTML = rows(linked);   // the offline status sits beside each surah (offline.js)
-    window.GQOff && GQOff.rows();
+    RING && RING.rows(); window.GQOff && GQOff.rows();
   }
   $("#surahList").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b && b.href) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); } if (b) openSurah(+b.dataset.s, 1, { via: "sidebar" }); });
   $("#surahFilter").addEventListener("input", e => {
@@ -1030,7 +1035,7 @@
     if (k === "offline") window.GQOff && GQOff.renderPop();
     if (k === "trpick") openTrPick();
     if (k === "lang") openLang();
-    if (k === "picker") { const f = $("#pickFilter"); f.value = ""; $$("#pickList li").forEach(li => { li.hidden = false; }); const cur = $("#pickList button.cur"); cur && cur.scrollIntoView({ block: "center" }); if (matchMedia("(hover:hover)").matches) f.focus({ preventScroll: true }); }
+    if (k === "picker") { const f = $("#pickFilter"); f.value = ""; $$("#pickList li").forEach(li => { li.hidden = false; }); RING && RING.picker(); const cur = $("#pickList button.cur"); cur && cur.scrollIntoView({ block: "center" }); if (matchMedia("(hover:hover)").matches) f.focus({ preventScroll: true }); }
   }
   const sub = $("#tools");
   function showTools(v) { sub.hidden = !v; $("#btnTools").setAttribute("aria-expanded", !!v); if (v) closePops(); }
@@ -1195,6 +1200,7 @@
     const t = e.target, k = e.key, key = k.length === 1 ? GQL.asc(k.toLowerCase()) : k;
     if (t.closest && t.closest("input, select, textarea, [contenteditable=''], [contenteditable='true']")) { if (key !== "Escape" || (t.type === "search" && t.value)) return; t.blur(); }   // never take keys away from typing; Esc in an empty search box closes the panel it is in (a box with text is cleared by the browser first)
     const help = key === "?" || (key === "/" && e.shiftKey);   // "?" is Shift + / on most keyboards
+    if (RING && RING.modalOpen()) return;
     if (window.GQOff && GQOff.modalOpen()) return;   // the Offline library (and its small dialogs) handle their own keys
     if (kbdOpen()) { if (key === "Escape" || help) { e.preventDefault(); closeKbd(); } else if (key === "Tab") trapTab(e, kbdEl); return; }
     if (!$("#oops").hidden || !$("#privacy").hidden) return;
@@ -1801,6 +1807,13 @@
       if (rdy.length && !rdy.includes(s)) { const seen = (JSON.parse(localStorage.getItem("gq2.off") || "{}").seen || []).slice().reverse().find(n => rdy.includes(n)); s = seen || rdy[0]; a = 1; setTimeout(() => toast(T("You're offline, so a saved surah opened")), 1200); }
     }
     syncView(); syncTrChip(); syncReciters();
+    /* the progress rings (ring.js) */
+    if (RING) RING.attach({
+      store, toast, stat, inner, scroller, name: n => sName(meta(n)), meaning: n => sMean(meta(n)), arabic: arText,
+      surah: () => S.s, cur: () => S.cur || 1, touched: () => touched, listening: () => A.on && !A.paused,
+      reading: () => S.mode === "saved" || S.view === "listen" || (A.on && !A.paused) || placeBusy || downKind ? "" : readTr() ? "u" : "r",   // what is on the page to be read: the Arabic, only the meaning, or nothing
+      open: (n, a) => { closePops(); if (n === S.s && S.mode !== "saved" && !A.on) { closeMenu(); RING.onOpen(n); jumpAyah(a, { smooth: false }); touched = true; } else openSurah(n, a, { via: "progress" }); }
+    });
     /* offline (offline.js): what only this file knows is handed over once; the cloud in the header, the status on each surah and the library are drawn there */
     if (window.GQOff && !EMBED) GQOff.attach({
       name: n => sName(meta(n)), fold, assets: ASSETS, colr: COLR, surahs: () => S.data.surahs, cur: () => S.s, closePops, togglePop, toast, stat,

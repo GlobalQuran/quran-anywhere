@@ -66,7 +66,7 @@ window.GQOff = (() => {
   /* ---------- the download queue ---------- */
   const Q = { list: [], run: false, prog: {}, cost: {}, batch: null, err: null, busy: false, ctl: new Set() };
   const SEL = new Set();   // surahs ticked in the library or in the list
-  let UI = { filter: "all", selMode: false, listFilter: "all", pop: null, lisOpen: false };
+  let UI = { filter: "all", selMode: false, strip: false, pop: null, lisOpen: false };
   const VS = { tab: "quran", q: "", open: false };   // the "Change voices" sheet
 
   async function open() { if (!cache) cache = await caches.open(BUCKET); return cache; }
@@ -224,14 +224,16 @@ window.GQOff = (() => {
       b.title = st === "ready" ? (mis ? T("Ready offline (needs an update)") : T("Ready offline")) : st === "busy" ? T("Saving") : st === "wait" ? T("Waiting") : T("Save for offline");
     });
     $$("#surahList li").forEach(li => { const g = $("[data-og]", li); if (g) li.classList.toggle("og-ticked", UI.selMode && SEL.has(+g.dataset.og)); });
-    const ul = $("#surahList"); if (ul) { ul.classList.toggle("f-ready", UI.listFilter === "ready"); ul.classList.toggle("f-none", UI.listFilter === "none"); ul.classList.toggle("og-select", UI.selMode); }
+    const ul = $("#surahList"); if (ul) { ul.classList.toggle("og-select", UI.selMode); }
   }
   function renderStrip() {
     const el = $("#offStrip"); if (!el) return;
+    /* the chips above the list (ring.js) choose Offline; what is saved, Manage and Select show with it, and always when there is no connection */
+    el.hidden = online() && !UI.strip && !UI.selMode && !!window.GQRing; if (el.hidden) { el.innerHTML = ""; return; }
     const off = !online(), sel = UI.selMode, list = [...SEL].filter(n => !isComplete(n) && !Q.list.includes(n)).sort((a, b) => a - b);
     el.innerHTML = (off ? `<div class="os-row">${ic("nowifi")}<span class="os-t"><b>${T("You're offline")}</b><small>${TN(nReady(), "{n} surah is ready", "{n} surahs are ready")}</small></span></div>`
       : `<div class="os-row">${ic("cloud")}<span class="os-t"><b>${T("{n} of {total} ready offline", { n: nReady(), total: 114 })}</b><small>${T("{size} on this device", { size: fmt(onDevice()) })}</small></span><button type="button" class="os-btn" data-oa="lib">${T("Manage")}</button></div>`)
-      + `<div class="os-chips" role="group" aria-label="${T("Show")}">${[["all", T("All")], ["ready", T("Ready")], ["none", T("Not saved")]].map(([k, t]) => `<button type="button" class="os-chip" aria-pressed="${UI.listFilter === k}" data-oa="lf" data-k="${k}">${t}</button>`).join("")}${off ? "" : `<button type="button" class="os-chip os-sel" aria-pressed="${sel}" data-oa="selmode">${sel ? T("Done") : T("Select")}</button>`}</div>`
+      + (off ? "" : `<div class="os-chips"><button type="button" class="os-chip os-sel" aria-pressed="${sel}" data-oa="selmode">${sel ? T("Done") : T("Select")}</button></div>`)
       + (sel ? `<div class="os-row os-go"><span class="os-t"><b>${list.length ? nSurahs(list.length) + " · " + fmt(costList(list)) : T("Tap surahs to tick them")}</b></span><button type="button" class="os-btn os-pri" data-oa="godl" ${list.length ? "" : "disabled"}>${T("Download")}</button></div>` : "");
   }
 
@@ -472,8 +474,8 @@ window.GQOff = (() => {
       case "menu": menu(n); break;
       case "tick": SEL.has(n) ? SEL.delete(n) : SEL.add(n); break; case "tq": if (Q.list[0] === n) (Q.run ? pause() : resume()); else dequeue(n); break;
       case "pick": SEL.clear(); (k === "all" ? allN().filter(x => !isComplete(x)) : allN().filter(x => !isComplete(x) && (ST.s[x] || Q.list.includes(x) || touched(x)))).forEach(x => SEL.add(x)); break;
-      case "clr": SEL.clear(); break; case "lflt": UI.filter = k; break; case "lf": UI.listFilter = k; break;
-      case "selmode": UI.selMode = !UI.selMode; if (!UI.selMode) SEL.clear(); break;
+      case "clr": SEL.clear(); break; case "lflt": UI.filter = k; break;
+      case "selmode": UI.selMode = !UI.selMode; if (!UI.selMode) SEL.clear(); else if (window.GQRing) GQRing.filter("all"); break;   // the ones to tick are the ones not saved yet
       case "godl": startList([...SEL]); break;
       default: return;
     }
@@ -541,7 +543,7 @@ window.GQOff = (() => {
     } catch (e) { supported = false; return hide(); }
     try { PAGES = await fetch("data/pages.json").then(r => r.json()); } catch (e) {}
     const btn = $("#btnOff"); if (btn) { btn.hidden = false; btn.onclick = () => api.togglePop("offline"); }
-    const strip = document.createElement("div"); strip.id = "offStrip"; strip.className = "off-strip"; const sf = $("#tab-surahs .sfield"); sf && sf.after(strip);
+    const strip = document.createElement("div"); strip.id = "offStrip"; strip.className = "off-strip"; const sf = $("#tab-surahs .pg-head") || $("#tab-surahs .sfield"); sf && sf.after(strip);
     document.documentElement.classList.add("off-on");
     if (ST.q && ST.q.length) { Q.list = ST.q.filter(n => !isComplete(n)); if (Q.list.length) { Q.batch = { n: Q.list.length, fin: 0, done: 0 }; Q.list.forEach(n => { Q.cost[n] = costOf(n); Q.prog[n] = 0; }); } }   // an unfinished download comes back paused
     addEventListener("online", () => { if (Q.err && Q.err.kind !== "space") resume(); emit(); }); addEventListener("offline", () => { emit(); });
@@ -551,7 +553,7 @@ window.GQOff = (() => {
   function hide() { const b = $("#btnOff"); if (b) b.hidden = true; }
 
   return {
-    attach, get supported() { return supported; }, renderPop: () => { refreshFree(); renderPop(); }, onSurah, rows: () => { api && emit(); }, modalOpen: () => libOpen() || miniOpen(), closeLib,
+    attach, get supported() { return supported; }, renderPop: () => { refreshFree(); renderPop(); }, onSurah, rows: () => { api && emit(); }, strip: v => { UI.strip = v; api && emit(); }, modalOpen: () => libOpen() || miniOpen(), closeLib,
     rowHtml: n => supported ? `<button type="button" class="og" data-og="${n}" aria-label="${T("Save for offline")}"></button>` : "",
     status: n => state(n),
     ready: () => Object.keys(ST.s).map(Number).filter(isReady).sort((x, y) => x - y)   // surahs whose reading part is saved (they open with no connection)

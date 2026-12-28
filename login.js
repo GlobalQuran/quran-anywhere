@@ -156,8 +156,27 @@
   }
   let queue = Promise.resolve(), pushT = 0, syncedAt = 0, live = false;   // live: the first sync after signing in has been asked for
   const inTurn = fn => (queue = queue.then(fn).catch(e => {   // one request at a time; offline or server down: everything stays on the device and is sent next time
-    if (e && e.status === 401) { user = null; token = null; ss.set("gq.tok", ""); renderSide(); }
+    if (e && e.status === 401) { user = null; token = null; ss.set("gq.tok", ""); ringOut(); renderSide(); }
   }));
+  /* Progress (the rings, ring.js) has its own address: the server joins what every device sends, so there is nothing to compare here. */
+  const Ring = EMBED ? null : window.GQRing || null;
+  const APP = window.GQ_APP && GQ_APP.native ? GQ_APP.platform : window.gqElectron ? { darwin: "mac", win32: "windows", linux: "linux" }[gqElectron.platform] || "linux" : "web";
+  async function syncProgress(onlySend) {
+    const S = Ring && Ring.state; if (!S || !user) return;
+    const id = String(user.user_id), path = "/api/gq/progress"; let isNew = false;
+    if (S.owner() !== id) { S.signedIn(id, await api(path)); isNew = true; }   // just signed in: what was done here joins the account's
+    if (S.dirty()) {
+      const t = S.take(); let a;
+      try { a = await api(path, { method: "PUT", body: { z: t.z, s: t.s, m: t.m, app: APP, stats: !!window.GQA && GQA.consent() === "granted" }, keepalive: document.hidden }); } catch (e) { S.failed(t); throw e; }
+      isNew = S.took(t, a) || isNew;
+    } else if (onlySend) return;
+    else isNew = S.got(await api(path)) || isNew;
+    Ring.synced(isNew);
+  }
+  let ringT = 0;
+  const sendRing = () => { clearTimeout(ringT); ringT = 0; return live ? inTurn(() => syncProgress(true)) : null; };
+  addEventListener("gq:progress", e => { if (!user || !live) return; clearTimeout(ringT); if (e.detail && e.detail.now) return sendRing(); ringT = setTimeout(sendRing, 5000); });
+  addEventListener("gq:audio", () => { if (ringT && !App.playing()) sendRing(); });
   const push = () => { clearTimeout(pushT); pushT = 0; return live ? inTurn(pushNow) : null; };
   addEventListener("gq:store", e => {
     const k = e.detail && e.detail.k; if (applying || !user || !live) return;
@@ -165,11 +184,12 @@
   });
   /* coming back to the reader (another tab, the app brought forward, the network back): fetch what changed on other devices. Leaving it: send at once. */
   function refresh() {
+    if (!user && unsure && !document.hidden && navigator.onLine !== false) { unsure = false; checkSession(false); return; }   // opened with no connection: now the account can be asked
     if (!user || !live || document.hidden || Date.now() - syncedAt < 5000) return;
-    syncedAt = Date.now(); inTurn(() => sync(false));
+    syncedAt = Date.now(); inTurn(() => sync(false)); inTurn(() => syncProgress());
   }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); else if (pushT) push(); });
-  addEventListener("pagehide", () => { if (pushT) push(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); else { if (pushT) push(); if (ringT) sendRing(); } });
+  addEventListener("pagehide", () => { if (pushT) push(); if (ringT) sendRing(); });
   addEventListener("focus", refresh); addEventListener("online", refresh);
 
   /* ---------- signing in ---------- */
@@ -195,19 +215,22 @@
       signedIn(true);
     } else checkSession(true);
   });
+  let unsure = false;   // the account could not be asked (no connection)
+  const ringOut = () => { const S = Ring && Ring.state; if (S && S.owner()) { S.signedOut(); Ring.synced(false); } };   // the rings stay and go on counting; the next sign-in sends what is new
   async function checkSession(fresh) {
-    try { const s = await api("/api/gq/session"); user = s.user; } catch (e) { user = null; }
-    if (user) signedIn(fresh); else renderSide();
+    try { const s = await api("/api/gq/session"); user = s.user; unsure = false; } catch (e) { user = null; unsure = !e.status; }
+    if (user) return signedIn(fresh);
+    renderSide(); if (!unsure && !EMBED) { if (App.ready) await App.ready; ringOut(); }
   }
   async function signedIn(fresh) {
     closeCard(); closePill(); renderSide();
     if (App.ready) await Promise.race([App.ready, new Promise(r => setTimeout(r, 60000))]);   // the page must be up (its place known) before it is compared with the account's
-    syncedAt = Date.now(); live = true; await inTurn(() => sync(!fresh));
+    syncedAt = Date.now(); live = true; await inTurn(() => sync(!fresh)); await inTurn(() => syncProgress());
     if (fresh) App.toast(user.name ? T("Signed in as {name}. Saved verses are kept on every device.", { name: user.name }) : T("Signed in. Saved verses are kept on every device."));
   }
   async function signOut() {
     try { if (!EMBED) await fetch(AUTH + "/api/v1/auth/logout", { method: "POST", credentials: "include" }); } catch (e) {}
-    user = null; token = null; live = false; clearTimeout(pushT); pushT = 0; ss.set("gq.tok", ""); kv.del("syncUser"); kv.del("syncBase"); kv.del("dirty");
+    user = null; token = null; live = false; clearTimeout(pushT); pushT = 0; clearTimeout(ringT); ringT = 0; ringOut(); ss.set("gq.tok", ""); kv.del("syncUser"); kv.del("syncBase"); kv.del("dirty");
     renderSide(); App.toast(T("Signed out. Your saved verses stay on this device."));
   }
 
@@ -258,6 +281,7 @@
   let side = null, acct = null;
   function renderSide() {
     if (EMBED) return;
+    if (Ring) Ring.account(user, () => startSignIn());
     const list = $("#markList"), set = $("#tab-settings"); if (!list || !set) return;
     if (!side) { side = el("div"); list.parentNode.insertBefore(side, list); }
     if (!acct) { acct = el("div"); set.insertBefore(acct, set.firstChild); }
