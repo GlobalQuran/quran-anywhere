@@ -52,6 +52,7 @@
     var st = saved && saved.s ? copy(saved) : { z: 0, s: {} };   // z, s: the record. m: how, not sent yet. own: whose it is. dirty: not sent yet. fresh: done since signing out
     st.m = st.m || {}; st.own = st.own || ""; st.z = st.z || 0;
     var again = {};   // verses done of a surah that is already finished: verses 1 and 2 again mean a new round (opening it for a look does not)
+    var last = {};    // the verse that finished a surah: its translation, or a repeat of it, right after is not the start of a new round
     var rev = 0;
     function at(n) { return st.s[n] || { e: st.z, k: 1, b: "" }; }
     function put(rec, n, a, how) {
@@ -78,17 +79,19 @@
       mark: function (n, a, how) {
         if (!(n >= 1 && n <= 114 && a >= 1 && a <= VERSES[n - 1])) return false;
         if (P.full(n)) {
+          if (last[n] === a) { note(st, n, a, how); return false; }
+          delete last[n];
           var g = again[n] = add(again[n] || "", a);
           if (!has(g, 1) || !has(g, 2)) { note(st, n, a, how); return false; }
           var x = at(n), i; delete again[n];
           st.s[n] = { e: x.e, k: x.k + 1, b: "" };
           if (st.fresh && st.fresh.s[n] && count(st.fresh.s[n].b) >= VERSES[n - 1]) st.fresh.s[n] = { e: 0, k: st.fresh.s[n].k + 1, b: "" };
           for (i = 1; i <= VERSES[n - 1]; i++) if (has(g, i)) { put(st, n, i, how); if (st.fresh) put(st.fresh, n, i, how); }
-          changed(); return P.full(n) ? "finished" : "again";
+          changed(); if (P.full(n)) last[n] = a; return P.full(n) ? "finished" : "again";
         }
         if (P.has(n, a)) { note(st, n, a, how); return false; }
         put(st, n, a, how); if (st.fresh) put(st.fresh, n, a, how);
-        changed(); return P.full(n) ? "finished" : true;
+        changed(); if (P.full(n)) last[n] = a; return P.full(n) ? "finished" : true;
       },
       markAll: function (n) { var x = at(n); st.s[n] = { e: x.e, k: x.k, b: all(n) }; if (st.fresh) { x = st.fresh.s[n]; st.fresh.s[n] = { e: 0, k: x ? x.k : 1, b: all(n) }; } delete again[n]; changed(); },
       startAgain: function (n) {
@@ -118,12 +121,13 @@
         st.z = mine.z; st.s = mine.s; st.own = id; delete st.fresh; again = {}; changed();
       },
       dirty: function () { return !!st.dirty; },
-      /* What to send: take() before the request, then took(answer) or failed(). */
-      take: function () { var t = { z: st.z, s: copy(st.s), m: st.m, rev: rev }; st.m = {}; return t; },
+      /* What to send: take() before the request, then took(answer) or failed(). Only the signed-in owner sends or asks, so from here on nothing counts as
+         "done since signing out" any more: kept, it would go to whoever signs in next. */
+      take: function () { delete st.fresh; var t = { z: st.z, s: copy(st.s), m: st.m, rev: rev }; st.m = {}; return t; },
       took: function (t, answer) { var a = join(answer, empty()), now2 = rev === t.rev ? a : join(a, { z: st.z, s: st.s }); if (rev === t.rev) st.dirty = false; var was = JSON.stringify({ z: st.z, s: st.s }); st.z = now2.z; st.s = now2.s; return was !== JSON.stringify({ z: st.z, s: st.s }); },
       failed: function (t) { var n, h; for (n in t.m) for (h in t.m[n]) { st.m[n] = st.m[n] || {}; st.m[n][h] = union(st.m[n][h] || "", t.m[n][h]); } },
       /* What the account answered when there was nothing to send. True when something changed here. */
-      got: function (answer) { return P.took({ rev: st.dirty ? -1 : rev }, answer); },
+      got: function (answer) { delete st.fresh; return P.took({ rev: st.dirty ? -1 : rev }, answer); },
       data: function () { return copy(st); },
       /* Another copy on the same device: the reader and the car and widget part of one app each keep one. `leads`: the other one is the reader, which knows
          who is signed in. How verses were done is not taken over, so nothing is counted twice. True when something changed here. */
